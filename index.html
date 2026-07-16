@@ -97,9 +97,9 @@ body.loaded .intro{opacity:1;transform:none;transition:opacity .9s var(--ease),t
 .chip .pulse{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.5);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
 .hero h1{font-size:clamp(2.6rem,8vw,6rem);max-width:14ch;margin:0 auto 12px}
-.rot-line{font-family:var(--display);font-weight:700;font-size:clamp(1.4rem,4vw,2.6rem);height:1.3em;overflow:hidden;margin-bottom:22px}
-.rot{display:inline-block;position:relative;height:1.3em;overflow:hidden;vertical-align:bottom}
-.rot b{display:block;font-weight:700}
+.rot-line{font-family:var(--display);font-weight:700;font-size:clamp(1.4rem,4vw,2.6rem);line-height:1.25;margin-bottom:22px;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.45ch}
+.rot{display:block;height:1.25em;overflow:hidden}
+.rot b{display:block;font-weight:700;height:1.25em;line-height:1.25em;white-space:nowrap}
 .hero p.lead{font-size:clamp(1.05rem,2vw,1.3rem);color:var(--muted);max-width:620px;margin:0 auto 36px}
 .hero-cta{display:flex;gap:15px;justify-content:center;flex-wrap:wrap}
 .scroll-ind{margin-top:60px;display:inline-flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted);font-size:.78rem;letter-spacing:.15em;text-transform:uppercase}
