@@ -216,6 +216,13 @@ footer{border-top:1px solid var(--line);padding:56px 0 34px;margin-top:40px}
   .contact{grid-template-columns:1fr;gap:32px}
   .foot-grid{grid-template-columns:1fr 1fr}
 }
+@media(max-width:680px){
+  .nav-right .btn-primary{display:none}
+  .nav-right{gap:8px}
+  .nav-in{gap:10px}
+  .logo{font-size:1.15rem;gap:8px}
+  .logo img{width:34px;height:34px}
+}
 @media(max-width:600px){
   .svc-grid,.steps,.work-grid{grid-template-columns:1fr}
   .foot-grid{grid-template-columns:1fr}
@@ -560,32 +567,44 @@ if(HOVER && !RM){
   addEventListener('resize',size,{passive:true});
   let mx=-100,my=-100,hx=-100,hy=-100,seen=false;
   addEventListener('mousemove',e=>{ mx=e.clientX; my=e.clientY; if(!seen){hx=mx;hy=my;seen=true;} },{passive:true});
-  const pts=[]; const MAX=26;
+  const pts=[]; const MAX=110, STEP=4;   // точки через каждые ~4px пути → сплошная линия на любой скорости
   (function loop(){
     if(seen){
-      hx+=(mx-hx)*.35; hy+=(my-hy)*.35;          // точки добавляются каждый кадр → шлейф без разрывов
-      pts.push({x:hx,y:hy}); if(pts.length>MAX) pts.shift();
+      hx+=(mx-hx)*.3; hy+=(my-hy)*.3;
+      const last=pts[pts.length-1];
+      if(!last){ pts.push({x:hx,y:hy}); }
+      else{
+        const dx=hx-last.x, dy=hy-last.y, dist=Math.hypot(dx,dy);
+        const n=Math.min(40, Math.round(dist/STEP));
+        for(let s=1;s<=n;s++) pts.push({x:last.x+dx*s/n, y:last.y+dy*s/n});
+      }
+      if(pts.length>MAX) pts.splice(0, pts.length-MAX);
+      pts.splice(0,2);                    // хвост постоянно тает — комета плавно втягивается
     }
     ctx.clearRect(0,0,W,H);
-    if(pts.length>2){
+    const n=pts.length;
+    if(n>2){
       ctx.globalCompositeOperation='lighter';
       ctx.lineCap='round'; ctx.lineJoin='round';
-      const head=pts[pts.length-1], tail=pts[0];
+      const head=pts[n-1], tail=pts[0];
       const g=ctx.createLinearGradient(tail.x,tail.y,head.x,head.y);
       g.addColorStop(0,'rgba(109,94,252,0)');
-      g.addColorStop(.5,'rgba(37,99,235,.5)');
-      g.addColorStop(1,'rgba(56,189,248,.95)');
+      g.addColorStop(.5,'rgba(37,99,235,.35)');
+      g.addColorStop(1,'rgba(56,189,248,.7)');
       ctx.strokeStyle=g;
-      for(let i=1;i<pts.length;i++){
-        const t=i/pts.length;
-        ctx.globalAlpha=t*t;
+      for(let i=1;i<n;i++){
+        const t=i/n;
+        ctx.globalAlpha=t*t*.55;
         ctx.lineWidth=1+t*9;
         ctx.beginPath(); ctx.moveTo(pts[i-1].x,pts[i-1].y); ctx.lineTo(pts[i].x,pts[i].y); ctx.stroke();
       }
       ctx.globalAlpha=1;
-      const r=15, rg=ctx.createRadialGradient(head.x,head.y,0,head.x,head.y,r);
+    }
+    if(seen){
+      ctx.globalCompositeOperation='lighter';
+      const r=15, rg=ctx.createRadialGradient(hx,hy,0,hx,hy,r);
       rg.addColorStop(0,'rgba(160,195,255,.95)'); rg.addColorStop(.4,'rgba(56,189,248,.35)'); rg.addColorStop(1,'rgba(56,189,248,0)');
-      ctx.fillStyle=rg; ctx.beginPath(); ctx.arc(head.x,head.y,r,0,7); ctx.fill();
+      ctx.fillStyle=rg; ctx.beginPath(); ctx.arc(hx,hy,r,0,7); ctx.fill();
       ctx.globalCompositeOperation='source-over';
     }
     requestAnimationFrame(loop);
