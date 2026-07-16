@@ -611,26 +611,52 @@ if(HOVER && !RM){
   })();
 }
 
-/* ================= animated starfield background ================= */
+/* ================= interactive particle field (Antigravity-style) ================= */
 (function(){
   const cv=document.getElementById('starsCanvas'); if(!cv) return;
   const ctx=cv.getContext('2d');
-  let W,H,stars=[];
+  const COLORS=['#6d5efc','#2563eb','#38bdf8','#8b5cf6','#60a5fa'];
+  let W,H,ps=[];
   function build(){ W=cv.width=innerWidth; H=cv.height=innerHeight;
-    const n=Math.min(150,Math.round(W*H/13000));
-    stars=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:.4+Math.random()*1.3,p:Math.random()*6.28,s:.4+Math.random()*1.1,d:.02+Math.random()*.06}));
+    const n=Math.min(180,Math.round(W*H/10500));
+    ps=Array.from({length:n},()=>{
+      const colored=Math.random()<.38;
+      const o={hx:Math.random()*W,hy:Math.random()*H,vx:0,vy:0,
+        r:colored?1.1+Math.random()*1.5:.4+Math.random()*1.2,
+        p:Math.random()*6.28,s:.4+Math.random()*1.1,d:.03+Math.random()*.07,
+        col:colored?COLORS[(Math.random()*COLORS.length)|0]:null,
+        ang:Math.random()*Math.PI,len:4+Math.random()*7};
+      o.x=o.hx; o.y=o.hy; return o;
+    });
   }
   build(); addEventListener('resize',build,{passive:true});
+  let pmx=-9999,pmy=-9999;
+  if(HOVER) addEventListener('mousemove',e=>{pmx=e.clientX;pmy=e.clientY;},{passive:true});
+  const R=170, FORCE=2.0, SPRING=.012, DAMP=.90;   // радиус влияния курсора / сила / пружина / затухание
   let shoot=null,nextShoot=performance.now()+3500+Math.random()*4000;
   function frame(now){
     ctx.clearRect(0,0,W,H);
     const light=document.documentElement.getAttribute('data-theme')==='light';
     const t=now/1000;
-    ctx.fillStyle=light?'#3b5bdb':'#bcd0ff';
-    for(const st of stars){
-      st.x+=st.d; if(st.x>W+2) st.x=-2;
-      ctx.globalAlpha=(.22+.55*(0.5+0.5*Math.sin(t*st.s+st.p)))*(light?.55:1);
-      ctx.beginPath(); ctx.arc(st.x,st.y,st.r,0,7); ctx.fill();
+    for(const o of ps){
+      o.hx+=o.d; if(o.hx>W+4){ o.hx=-4; o.x=o.hx; }          // медленный дрейф «дома»
+      const dx=o.x-pmx, dy=o.y-pmy, dist=Math.hypot(dx,dy);   // отталкивание от курсора
+      if(dist<R && dist>.01){ const f=(1-dist/R)*FORCE; o.vx+=dx/dist*f; o.vy+=dy/dist*f; }
+      o.vx+=(o.hx-o.x)*SPRING; o.vy+=(o.hy-o.y)*SPRING;       // пружина к дому
+      o.vx*=DAMP; o.vy*=DAMP;
+      o.x+=o.vx; o.y+=o.vy;
+      const tw=.25+.6*(0.5+0.5*Math.sin(t*o.s+o.p));
+      ctx.globalAlpha=tw*(light?.6:1);
+      if(o.col){                                              // цветная «чёрточка», разворачивается по движению
+        const sp=Math.hypot(o.vx,o.vy);
+        if(sp>.3){ const a=Math.atan2(o.vy,o.vx); o.ang+=(a-o.ang)*.12; }
+        const cx=Math.cos(o.ang)*o.len/2, cy=Math.sin(o.ang)*o.len/2;
+        ctx.strokeStyle=o.col; ctx.lineWidth=o.r; ctx.lineCap='round';
+        ctx.beginPath(); ctx.moveTo(o.x-cx,o.y-cy); ctx.lineTo(o.x+cx,o.y+cy); ctx.stroke();
+      }else{
+        ctx.fillStyle=light?'#3b5bdb':'#bcd0ff';
+        ctx.beginPath(); ctx.arc(o.x,o.y,o.r,0,7); ctx.fill();
+      }
     }
     ctx.globalAlpha=1;
     if(!shoot && now>nextShoot){ shoot={x:Math.random()*W*.7+W*.15,y:Math.random()*H*.3,vx:7+Math.random()*4,vy:2.5+Math.random()*2,life:1}; }
