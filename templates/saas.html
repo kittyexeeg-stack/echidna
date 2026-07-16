@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<!--
+  ============================================================
+  NIMBUS — SaaS / App Landing Page Template
+  Part of the LaunchKit bundle. Single-file, zero dependencies.
+
+  HOW TO EDIT:
+   • Brand name / text: search the HTML below, edit in place.
+   • Colors: change the CSS variables in ":root" (THEME block).
+   • Contact form: point <form action="..."> to Formspree/Getform
+     or your own endpoint (see docs/CUSTOMIZE.md).
+  License: see LICENSE.txt in the bundle.
+  ============================================================
+-->
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nimbus — Ship faster with the all-in-one workspace</title>
+<meta name="description" content="Nimbus is the all-in-one workspace for modern teams — plan, build, and launch products faster. Start your free trial today." />
+<meta name="keywords" content="saas, productivity, project management, team workspace, startup" />
+<meta name="author" content="Nimbus" />
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Nimbus — Ship faster with the all-in-one workspace" />
+<meta property="og:description" content="Plan, build, and launch products faster with one workspace your whole team will love." />
+<meta property="og:image" content="og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236d5efc'/%3E%3Cpath d='M9 21c3-8 11-8 14 0' stroke='white' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='12' r='3' fill='white'/%3E%3C/svg%3E" />
+<style>
+/* ============ THEME (edit these to recolor) ============ */
+:root{
+  --brand:#6d5efc; --brand-2:#a855f7; --brand-3:#22d3ee;
+  --bg:#0b0b13; --bg-soft:#12121d; --card:#16162400; --card-solid:#171728;
+  --text:#eef0f7; --muted:#a2a5b8; --line:#262639;
+  --radius:16px; --maxw:1140px;
+  --shadow:0 20px 60px -20px rgba(0,0,0,.6);
+  --font:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+}
+:root[data-theme="light"]{
+  --bg:#f7f7fb; --bg-soft:#ffffff; --card-solid:#ffffff;
+  --text:#141428; --muted:#5a5d72; --line:#e6e6f0;
+  --shadow:0 20px 50px -24px rgba(60,50,120,.35);
+}
+/* ============ BASE ============ */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;width:100%}
+a{color:inherit;text-decoration:none}
+img,svg{max-width:100%;display:block}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+section{position:relative}
+h1,h2,h3{line-height:1.12;letter-spacing:-.02em;font-weight:800}
+h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+.eyebrow{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-2);margin-bottom:14px}
+.muted{color:var(--muted)}
+.center{text-align:center}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.98rem;padding:13px 22px;border-radius:12px;border:1px solid transparent;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,background .2s;white-space:nowrap}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 10px 30px -8px var(--brand)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 40px -10px var(--brand)}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:var(--brand)}
+/* ============ NAV ============ */
+header.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem}
+.logo .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-size:1rem}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{color:var(--muted);font-weight:600;font-size:.95rem;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.icon-btn{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer;display:grid;place-items:center}
+.icon-btn:hover{border-color:var(--brand)}
+.hamburger{display:none}
+/* ============ HERO ============ */
+.hero{padding:clamp(60px,9vw,120px) 0 70px;text-align:center;position:relative;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;z-index:0;pointer-events:none}
+.orb.a{width:440px;height:440px;background:var(--brand);top:-120px;left:-60px}
+.orb.b{width:380px;height:380px;background:var(--brand-3);top:40px;right:-80px;opacity:.35}
+.hero .wrap{position:relative;z-index:1}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg-soft);font-size:.85rem;font-weight:600;margin-bottom:26px}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.18)}
+.hero h1{font-size:clamp(2.3rem,6vw,4.1rem);max-width:900px;margin:0 auto 22px}
+.hero h1 .grad{background:linear-gradient(120deg,var(--brand-2),var(--brand-3));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p.lead{font-size:clamp(1.05rem,2vw,1.25rem);color:var(--muted);max-width:640px;margin:0 auto 34px}
+.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.hero-note{margin-top:16px;font-size:.85rem;color:var(--muted)}
+/* product mockup */
+.mockup{margin:56px auto 0;max-width:960px;border-radius:20px;border:1px solid var(--line);background:var(--card-solid);box-shadow:var(--shadow);overflow:hidden}
+.mockbar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.mockbar i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.mockbody{display:grid;grid-template-columns:200px 1fr;min-height:300px}
+.mocksidebar{border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:10px}
+.mrow{height:12px;border-radius:6px;background:var(--line)}
+.mrow.brand{background:linear-gradient(90deg,var(--brand),var(--brand-2));width:70%}
+.mockmain{padding:22px;display:flex;flex-direction:column;gap:16px}
+.mstat{display:flex;gap:14px}
+.mcard{flex:1;height:74px;border-radius:12px;border:1px solid var(--line);background:var(--bg-soft);padding:12px;display:flex;flex-direction:column;justify-content:space-between}
+.mcard .big{height:22px;width:50%;border-radius:6px;background:linear-gradient(90deg,var(--brand),var(--brand-3))}
+.mchart{flex:1;border-radius:12px;border:1px solid var(--line);background:var(--bg-soft);display:flex;align-items:flex-end;gap:10px;padding:16px;min-height:150px}
+.mbar{flex:1;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--brand-2),var(--brand))}
+/* ============ LOGOS ============ */
+.logos{padding:36px 0}
+.logos p{text-align:center;color:var(--muted);font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:22px}
+.logo-row{display:flex;flex-wrap:wrap;gap:38px;justify-content:center;align-items:center;opacity:.7}
+.logo-row span{font-weight:800;font-size:1.15rem;letter-spacing:-.02em;color:var(--muted)}
+/* ============ SECTION HELPERS ============ */
+.sec{padding:clamp(60px,8vw,100px) 0}
+.sec-head{max-width:640px;margin:0 auto 54px;text-align:center}
+.sec-head p{color:var(--muted);margin-top:14px;font-size:1.05rem}
+/* features */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.feature{background:var(--card-solid);border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:transform .2s ease,border-color .2s}
+.feature:hover{transform:translateY(-4px);border-color:var(--brand)}
+.feature .ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;margin-bottom:18px}
+.feature h3{font-size:1.2rem;margin-bottom:8px}
+.feature p{color:var(--muted);font-size:.96rem}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;counter-reset:step}
+.step{text-align:center;padding:10px}
+.step .num{counter-increment:step;width:52px;height:52px;margin:0 auto 16px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:1.2rem;background:var(--bg-soft);border:1px solid var(--line);color:var(--brand-2)}
+.step .num::before{content:counter(step)}
+.step h3{font-size:1.15rem;margin-bottom:8px}
+.step p{color:var(--muted);font-size:.95rem}
+/* showcase split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.split ul{list-style:none;margin-top:22px;display:flex;flex-direction:column;gap:14px}
+.split li{display:flex;gap:12px;align-items:flex-start;color:var(--muted)}
+.split li b{color:var(--text);font-weight:700}
+.check{flex:none;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;margin-top:2px}
+.panel{border-radius:20px;border:1px solid var(--line);background:var(--card-solid);box-shadow:var(--shadow);padding:26px;min-height:300px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.pl{height:14px;border-radius:7px;background:var(--line)}
+.pl.g{background:linear-gradient(90deg,var(--brand),var(--brand-3));width:60%}
+/* pricing */
+.toggle{display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:38px;font-weight:600}
+.switch{position:relative;width:56px;height:30px;border-radius:999px;background:var(--line);cursor:pointer;transition:background .2s}
+.switch::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
+.switch.on{background:var(--brand)}
+.switch.on::after{transform:translateX(26px)}
+.save{font-size:.78rem;font-weight:700;color:#34d399;background:rgba(52,211,153,.12);padding:3px 9px;border-radius:999px}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.price{background:var(--card-solid);border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;display:flex;flex-direction:column}
+.price.pop{border-color:var(--brand);box-shadow:var(--shadow);position:relative}
+.price.pop::before{content:'Most popular';position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-size:.72rem;font-weight:700;padding:5px 14px;border-radius:999px}
+.price h3{font-size:1.1rem;margin-bottom:6px}
+.price .amt{font-size:2.6rem;font-weight:800;letter-spacing:-.03em;margin:10px 0}
+.price .amt span{font-size:1rem;font-weight:600;color:var(--muted)}
+.price ul{list-style:none;margin:20px 0 26px;display:flex;flex-direction:column;gap:12px;flex:1}
+.price li{display:flex;gap:10px;color:var(--muted);font-size:.95rem}
+.price li svg{flex:none;color:var(--brand-2)}
+/* testimonial */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.quote{background:var(--card-solid);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.quote .stars{color:#fbbf24;margin-bottom:12px;letter-spacing:2px}
+.quote p{font-size:.98rem}
+.who{display:flex;align-items:center;gap:12px;margin-top:18px}
+.who .av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand-3));display:grid;place-items:center;color:#fff;font-weight:700}
+.who b{display:block;font-size:.92rem}
+.who small{color:var(--muted)}
+/* faq */
+.faq{max-width:760px;margin:0 auto}
+.qa{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;background:var(--card-solid);overflow:hidden}
+.qa button{width:100%;text-align:left;padding:18px 22px;background:none;border:none;color:var(--text);font-weight:700;font-size:1.02rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.qa .ans{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--muted)}
+.qa .ans p{padding:0 22px 20px}
+.qa.open .ans{max-height:240px}
+.qa .plus{transition:transform .3s;flex:none}
+.qa.open .plus{transform:rotate(45deg)}
+/* cta band */
+.cta{margin:0 0 0;padding:clamp(56px,7vw,90px) 0}
+.cta-box{position:relative;overflow:hidden;border-radius:26px;padding:clamp(40px,6vw,70px) 30px;text-align:center;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff}
+.cta-box h2{color:#fff;margin-bottom:14px}
+.cta-box p{opacity:.92;max-width:520px;margin:0 auto 28px}
+.cta-box .btn-primary{background:#fff;color:var(--brand);box-shadow:0 12px 30px -8px rgba(0,0,0,.35)}
+.cta-orb{position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.16);filter:blur(20px)}
+.cta-orb.x{top:-120px;left:-60px}.cta-orb.y{bottom:-140px;right:-40px}
+/* footer */
+footer{border-top:1px solid var(--line);padding:56px 0 30px;background:var(--bg-soft)}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px;margin-bottom:40px}
+.foot-grid p{color:var(--muted);font-size:.92rem;margin-top:12px;max-width:280px}
+.foot-col h4{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.foot-col a{display:block;color:var(--muted);font-size:.94rem;padding:5px 0;transition:color .2s}
+.foot-col a:hover{color:var(--text)}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;flex-wrap:wrap;gap:12px}
+/* reveal animation */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+/* mobile menu */
+.mobile-menu{display:none;position:fixed;inset:66px 0 auto 0;background:var(--bg);border-bottom:1px solid var(--line);padding:18px 22px;flex-direction:column;gap:6px;z-index:49}
+.mobile-menu.open{display:flex}
+.mobile-menu a{padding:12px 4px;color:var(--text);font-weight:600;border-bottom:1px solid var(--line)}
+/* ============ RESPONSIVE ============ */
+@media(max-width:900px){
+  .nav-links{display:none}
+  .hamburger{display:grid}
+  .mockbody{grid-template-columns:1fr}
+  .mocksidebar{display:none}
+  .grid-3,.steps,.prices,.quotes{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr;gap:30px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .nav-right .btn-primary{display:none}
+}
+@media(max-width:520px){
+  .foot-grid{grid-template-columns:1fr}
+  .hero-cta{flex-direction:column}
+  .hero-cta .btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#"><span class="mark">◆</span> Nimbus</a>
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-right">
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">🌙</button>
+      <a href="#pricing" class="btn btn-primary" style="padding:10px 18px">Start free</a>
+      <button class="icon-btn hamburger" id="hamBtn" aria-label="Menu">☰</button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="orb a"></div><div class="orb b"></div>
+  <div class="wrap">
+    <span class="badge"><span class="dot"></span> New: AI-powered workflows are live</span>
+    <h1>Ship faster with the <span class="grad">all-in-one</span> workspace</h1>
+    <p class="lead">Nimbus brings planning, docs, and delivery into one calm place — so your team stops switching tabs and starts shipping.</p>
+    <div class="hero-cta">
+      <a href="#pricing" class="btn btn-primary">Start free trial →</a>
+      <a href="#how" class="btn btn-ghost">▶ See how it works</a>
+    </div>
+    <p class="hero-note">No credit card required · Free 14-day trial · Cancel anytime</p>
+
+    <div class="mockup reveal">
+      <div class="mockbar"><i></i><i></i><i></i></div>
+      <div class="mockbody">
+        <div class="mocksidebar">
+          <div class="mrow brand"></div>
+          <div class="mrow" style="width:80%"></div>
+          <div class="mrow" style="width:65%"></div>
+          <div class="mrow" style="width:75%"></div>
+          <div class="mrow" style="width:55%"></div>
+          <div class="mrow" style="width:70%"></div>
+        </div>
+        <div class="mockmain">
+          <div class="mstat">
+            <div class="mcard"><div class="mrow" style="width:40%"></div><div class="big"></div></div>
+            <div class="mcard"><div class="mrow" style="width:40%"></div><div class="big"></div></div>
+            <div class="mcard"><div class="mrow" style="width:40%"></div><div class="big"></div></div>
+          </div>
+          <div class="mchart">
+            <div class="mbar" style="height:45%"></div><div class="mbar" style="height:70%"></div>
+            <div class="mbar" style="height:55%"></div><div class="mbar" style="height:85%"></div>
+            <div class="mbar" style="height:65%"></div><div class="mbar" style="height:95%"></div>
+            <div class="mbar" style="height:75%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOGOS ============ -->
+<section class="logos">
+  <div class="wrap">
+    <p>Trusted by fast-moving teams at</p>
+    <div class="logo-row">
+      <span>Northwind</span><span>Lumen</span><span>Skybound</span><span>Everly</span><span>Portico</span><span>Vantage</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="sec" id="features">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Features</span>
+      <h2>Everything your team needs, nothing it doesn't</h2>
+      <p>Replace five disconnected tools with one workspace that's actually a joy to use.</p>
+    </div>
+    <div class="grid-3">
+      <div class="feature reveal"><div class="ic">⚡</div><h3>Lightning workflows</h3><p>Automate the busywork with rules and templates. Set it once, let Nimbus handle the rest.</p></div>
+      <div class="feature reveal"><div class="ic">📊</div><h3>Live dashboards</h3><p>Real-time insight into every project. Spot blockers before they become fire drills.</p></div>
+      <div class="feature reveal"><div class="ic">🔗</div><h3>Deep integrations</h3><p>Connect Slack, GitHub, Figma and 40+ tools your team already loves.</p></div>
+      <div class="feature reveal"><div class="ic">🔒</div><h3>Enterprise security</h3><p>SSO, SCIM, audit logs and SOC 2 compliance — safe enough for the whole org.</p></div>
+      <div class="feature reveal"><div class="ic">🤖</div><h3>AI copilot</h3><p>Draft docs, summarize threads and plan sprints with an assistant that knows your context.</p></div>
+      <div class="feature reveal"><div class="ic">📱</div><h3>Works everywhere</h3><p>Native apps for web, macOS, Windows, iOS and Android. Your work follows you.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="sec" id="how" style="background:var(--bg-soft)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">How it works</span>
+      <h2>Up and running in three steps</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="num"></div><h3>Create your space</h3><p>Sign up free and invite your team in seconds. No setup calls, no onboarding fees.</p></div>
+      <div class="step reveal"><div class="num"></div><h3>Bring your work in</h3><p>Import from Jira, Trello, Asana or a spreadsheet. Nimbus maps it all automatically.</p></div>
+      <div class="step reveal"><div class="num"></div><h3>Ship with confidence</h3><p>Plan, track and launch — with dashboards that keep everyone aligned in real time.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SHOWCASE ============ -->
+<section class="sec">
+  <div class="wrap split">
+    <div class="reveal">
+      <span class="eyebrow">Built for focus</span>
+      <h2>Less noise. More done.</h2>
+      <p class="muted" style="margin-top:14px">Nimbus quiets the chaos so your team can do its best work — deep, uninterrupted, and beautifully organized.</p>
+      <ul>
+        <li><span class="check">✓</span><span><b>Smart inbox</b> — every mention and update in one calm feed you can clear in minutes.</span></li>
+        <li><span class="check">✓</span><span><b>Focus mode</b> — mute the noise and see only what's yours today.</span></li>
+        <li><span class="check">✓</span><span><b>Instant search</b> — find any doc, task or comment in milliseconds.</span></li>
+      </ul>
+    </div>
+    <div class="panel reveal">
+      <div class="pl g"></div><div class="pl" style="width:90%"></div>
+      <div class="pl" style="width:75%"></div><div class="pl" style="width:85%"></div>
+      <div class="pl g" style="width:40%"></div><div class="pl" style="width:70%"></div>
+      <div class="pl" style="width:80%"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="sec" id="pricing" style="background:var(--bg-soft)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Pricing</span>
+      <h2>Simple pricing that scales with you</h2>
+    </div>
+    <div class="toggle reveal">
+      <span>Monthly</span>
+      <div class="switch" id="billSwitch" role="switch" aria-label="Toggle yearly billing"></div>
+      <span>Yearly <span class="save">Save 20%</span></span>
+    </div>
+    <div class="prices">
+      <div class="price reveal">
+        <h3>Starter</h3>
+        <div class="amt"><span>$</span><span class="pnum" data-m="0" data-y="0">0</span><span>/mo</span></div>
+        <p class="muted">For individuals getting organized.</p>
+        <ul>
+          <li>✓ Up to 3 projects</li><li>✓ 1 GB storage</li><li>✓ Core integrations</li><li>✓ Community support</li>
+        </ul>
+        <a href="#" class="btn btn-ghost">Get started</a>
+      </div>
+      <div class="price pop reveal">
+        <h3>Team</h3>
+        <div class="amt"><span>$</span><span class="pnum" data-m="12" data-y="10">12</span><span>/mo</span></div>
+        <p class="muted">For teams that ship together.</p>
+        <ul>
+          <li>✓ Unlimited projects</li><li>✓ 100 GB storage</li><li>✓ AI copilot included</li><li>✓ Priority support</li><li>✓ Advanced dashboards</li>
+        </ul>
+        <a href="#" class="btn btn-primary">Start free trial</a>
+      </div>
+      <div class="price reveal">
+        <h3>Enterprise</h3>
+        <div class="amt"><span>$</span><span class="pnum" data-m="29" data-y="24">29</span><span>/mo</span></div>
+        <p class="muted">For organizations at scale.</p>
+        <ul>
+          <li>✓ Everything in Team</li><li>✓ SSO &amp; SCIM</li><li>✓ Audit logs</li><li>✓ Dedicated manager</li>
+        </ul>
+        <a href="#" class="btn btn-ghost">Contact sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Loved by teams</span>
+      <h2>Don't take our word for it</h2>
+    </div>
+    <div class="quotes">
+      <div class="quote reveal"><div class="stars">★★★★★</div><p>"We cancelled three subscriptions the week we switched to Nimbus. Everything just lives in one place now."</p><div class="who"><span class="av">AK</span><div><b>Amara Kelly</b><small>Head of Product, Lumen</small></div></div></div>
+      <div class="quote reveal"><div class="stars">★★★★★</div><p>"Onboarding took ten minutes. My designers and engineers finally speak the same language."</p><div class="who"><span class="av">DR</span><div><b>Diego Rossi</b><small>CTO, Skybound</small></div></div></div>
+      <div class="quote reveal"><div class="stars">★★★★★</div><p>"The AI copilot alone saves me a few hours a week. It's the first tool my whole team actually likes."</p><div class="who"><span class="av">MP</span><div><b>Mia Park</b><small>Founder, Everly</small></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="sec" id="faq" style="background:var(--bg-soft)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2>Questions, answered</h2>
+    </div>
+    <div class="faq">
+      <div class="qa reveal"><button>Do I need a credit card to start? <span class="plus">＋</span></button><div class="ans"><p>No. Start your 14-day free trial with just an email — no card, no commitment. Add billing only when you're ready.</p></div></div>
+      <div class="qa reveal"><button>Can I import from my current tool? <span class="plus">＋</span></button><div class="ans"><p>Yes. Nimbus imports from Jira, Trello, Asana, Notion and CSV in one click, keeping your structure intact.</p></div></div>
+      <div class="qa reveal"><button>Is my data secure? <span class="plus">＋</span></button><div class="ans"><p>Absolutely. We're SOC 2 Type II compliant with encryption at rest and in transit, SSO, and full audit logs.</p></div></div>
+      <div class="qa reveal"><button>Can I change plans later? <span class="plus">＋</span></button><div class="ans"><p>Anytime. Upgrade, downgrade or cancel from your dashboard — changes are prorated automatically.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta">
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <div class="cta-orb x"></div><div class="cta-orb y"></div>
+      <div style="position:relative;z-index:1">
+        <h2>Ready to ship faster?</h2>
+        <p>Join thousands of teams building better products with Nimbus. Start free today.</p>
+        <a href="#" class="btn btn-primary">Start your free trial →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#"><span class="mark">◆</span> Nimbus</a>
+        <p>The all-in-one workspace for modern teams. Plan, build and launch — all in one calm place.</p>
+      </div>
+      <div class="foot-col"><h4>Product</h4><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#">Integrations</a><a href="#">Changelog</a></div>
+      <div class="foot-col"><h4>Company</h4><a href="#">About</a><a href="#">Blog</a><a href="#">Careers</a><a href="#">Contact</a></div>
+      <div class="foot-col"><h4>Legal</h4><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Security</a></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> Nimbus Inc. All rights reserved.</span>
+      <span>Made with LaunchKit</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* theme toggle */
+const root=document.documentElement, tb=document.getElementById('themeBtn');
+function setTheme(t){root.setAttribute('data-theme',t);tb.textContent=t==='dark'?'🌙':'☀️';try{localStorage.setItem('nimbus-theme',t)}catch(e){}}
+tb.addEventListener('click',()=>setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark'));
+try{const s=localStorage.getItem('nimbus-theme');if(s)setTheme(s);}catch(e){}
+/* mobile menu */
+const ham=document.getElementById('hamBtn'),mm=document.getElementById('mobileMenu');
+ham.addEventListener('click',()=>mm.classList.toggle('open'));
+mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mm.classList.remove('open')));
+/* faq */
+document.querySelectorAll('.qa button').forEach(b=>b.addEventListener('click',()=>b.parentElement.classList.toggle('open')));
+/* pricing toggle */
+const sw=document.getElementById('billSwitch');
+sw.addEventListener('click',()=>{sw.classList.toggle('on');const y=sw.classList.contains('on');
+  document.querySelectorAll('.pnum').forEach(n=>n.textContent=y?n.dataset.y:n.dataset.m);});
+/* year */
+document.getElementById('year').textContent=new Date().getFullYear();
+/* scroll reveal */
+const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

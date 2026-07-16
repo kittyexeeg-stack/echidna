@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<!--
+  ============================================================
+  VERTEX — Agency / Studio Landing Page Template
+  Part of the LaunchKit bundle. Single-file, zero dependencies.
+  Edit brand/text inline · colors in :root · form action in <form>.
+  License: see LICENSE.txt.
+  ============================================================
+-->
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vertex — Digital Studio for Bold Brands</title>
+<meta name="description" content="Vertex is a digital studio designing brands, websites and products for ambitious companies. See our work and start a project." />
+<meta name="keywords" content="digital agency, design studio, web design, branding agency, creative studio" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Vertex — Digital Studio for Bold Brands" />
+<meta property="og:description" content="We design brands, websites and products for ambitious companies." />
+<meta property="og:image" content="og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c0c0c'/%3E%3Cpath d='M8 9l8 15 8-15' stroke='%23c6fa4b' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<style>
+:root{
+  --brand:#c6fa4b; --brand-2:#9be019; --accent:#7c5cff;
+  --bg:#0a0a0a; --bg-soft:#111111; --card-solid:#141414;
+  --text:#f4f4f2; --muted:#9a9a95; --line:#232323;
+  --radius:16px; --maxw:1160px;
+  --shadow:0 24px 60px -26px rgba(0,0,0,.8);
+  --font:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+}
+:root[data-theme="light"]{
+  --brand:#5bbf00; --brand-2:#4a9c00; --accent:#6a48ff;
+  --bg:#f6f6f4; --bg-soft:#ffffff; --card-solid:#ffffff;
+  --text:#0d0d0d; --muted:#5c5c58; --line:#e6e6e2;
+  --shadow:0 24px 60px -30px rgba(0,0,0,.22);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;width:100%}
+a{color:inherit;text-decoration:none}
+img,svg{max-width:100%;display:block}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+h1,h2,h3{line-height:1.04;letter-spacing:-.03em;font-weight:800}
+h2{font-size:clamp(2rem,5vw,3.4rem)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+.eyebrow::before{content:'';width:26px;height:2px;background:var(--brand)}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.98rem;padding:14px 26px;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:transform .15s,background .2s;white-space:nowrap}
+.btn-primary{background:var(--brand);color:#0a0a0a}
+.btn-primary:hover{transform:translateY(-2px);background:var(--brand-2)}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:var(--brand)}
+/* nav */
+header.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.2rem;letter-spacing:-.02em}
+.logo .mark{width:30px;height:30px;border-radius:8px;background:var(--brand);display:grid;place-items:center;color:#0a0a0a;font-weight:900}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{color:var(--muted);font-weight:600;font-size:.95rem}
+.nav-links a:hover{color:var(--text)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.icon-btn{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer;display:grid;place-items:center}
+.hamburger{display:none}
+.mobile-menu{display:none;position:fixed;inset:70px 0 auto 0;background:var(--bg);border-bottom:1px solid var(--line);padding:18px 22px;flex-direction:column;gap:6px;z-index:49}
+.mobile-menu.open{display:flex}
+.mobile-menu a{padding:12px 4px;font-weight:600;border-bottom:1px solid var(--line)}
+/* hero */
+.hero{padding:clamp(56px,8vw,110px) 0 60px;position:relative;overflow:hidden}
+.hero .big{font-size:clamp(2.6rem,9vw,6.4rem);font-weight:800;letter-spacing:-.04em;line-height:.98;max-width:12ch}
+.hero .big .out{-webkit-text-stroke:1.5px var(--text);color:transparent}
+.hero .big .hl{color:var(--brand)}
+.hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:34px;flex-wrap:wrap}
+.hero p.lead{font-size:1.15rem;color:var(--muted);max-width:440px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.blob{position:absolute;top:-60px;right:-40px;width:340px;height:340px;border-radius:50%;background:var(--accent);filter:blur(90px);opacity:.35;pointer-events:none}
+/* ticker */
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;margin-top:50px;overflow:hidden}
+.ticker .row{display:flex;gap:44px;align-items:center;justify-content:center;flex-wrap:wrap;color:var(--muted);font-weight:700;font-size:1.05rem;letter-spacing:-.01em}
+.ticker .row span:nth-child(even){color:var(--brand)}
+/* sections */
+.sec{padding:clamp(56px,8vw,100px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:50px;flex-wrap:wrap}
+.sec-head p{color:var(--muted);max-width:420px}
+/* services list */
+.services{border-top:1px solid var(--line)}
+.srv{display:grid;grid-template-columns:60px 1fr auto;gap:24px;align-items:center;padding:28px 8px;border-bottom:1px solid var(--line);transition:padding .2s,background .2s;cursor:pointer}
+.srv:hover{padding-left:20px;background:var(--bg-soft)}
+.srv .no{font-weight:800;color:var(--muted);font-size:1.1rem}
+.srv h3{font-size:clamp(1.4rem,3vw,2rem)}
+.srv:hover h3{color:var(--brand)}
+.srv p{color:var(--muted);font-size:.96rem;max-width:420px;margin-top:6px}
+.srv .arrow{font-size:1.6rem;color:var(--brand);opacity:0;transition:opacity .2s,transform .2s}
+.srv:hover .arrow{opacity:1;transform:translateX(4px)}
+/* work */
+.work{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.case{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card-solid);transition:transform .2s,box-shadow .2s;cursor:pointer}
+.case:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.case .thumb{aspect-ratio:16/10;display:grid;place-items:center;font-weight:800;font-size:1.8rem;letter-spacing:-.02em;color:#0a0a0a;position:relative}
+.case:nth-child(1) .thumb{background:linear-gradient(135deg,#c6fa4b,#7c5cff)}
+.case:nth-child(2) .thumb{background:linear-gradient(135deg,#ff8a5c,#c6fa4b)}
+.case:nth-child(3) .thumb{background:linear-gradient(135deg,#7c5cff,#22d3ee)}
+.case:nth-child(4) .thumb{background:linear-gradient(135deg,#22d3ee,#c6fa4b)}
+.case .meta{padding:22px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.case .meta small{color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:.74rem;font-weight:700}
+.case .meta h3{font-size:1.25rem;margin-top:4px}
+.case .meta .tag{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.78rem;color:var(--muted);white-space:nowrap}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:20px 0}
+.stat b{display:block;font-size:clamp(2.2rem,5vw,3.4rem);font-weight:800;letter-spacing:-.03em}
+.stat b span{color:var(--brand)}
+.stat small{color:var(--muted)}
+/* process */
+.proc{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.pstep{padding:26px;border-radius:16px;border:1px solid var(--line);background:var(--card-solid)}
+.pstep .n{width:44px;height:44px;border-radius:12px;background:var(--brand);color:#0a0a0a;display:grid;place-items:center;font-weight:800;margin-bottom:16px}
+.pstep h3{font-size:1.15rem;margin-bottom:8px}
+.pstep p{color:var(--muted);font-size:.94rem}
+/* team */
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.member{text-align:center}
+.member .ph{aspect-ratio:1;border-radius:18px;display:grid;place-items:center;font-weight:800;font-size:1.8rem;color:#0a0a0a;margin-bottom:14px}
+.member:nth-child(1) .ph{background:linear-gradient(140deg,#c6fa4b,#9be019)}
+.member:nth-child(2) .ph{background:linear-gradient(140deg,#7c5cff,#a855f7)}
+.member:nth-child(3) .ph{background:linear-gradient(140deg,#ff8a5c,#ff5c7c)}
+.member:nth-child(4) .ph{background:linear-gradient(140deg,#22d3ee,#3b82f6)}
+.member b{display:block;font-size:1.05rem}.member small{color:var(--muted)}
+/* cta */
+.cta{padding:clamp(56px,7vw,96px) 0}
+.cta-box{position:relative;overflow:hidden;border-radius:26px;padding:clamp(44px,7vw,80px) 30px;text-align:center;background:var(--brand);color:#0a0a0a}
+.cta-box h2{font-size:clamp(2.2rem,6vw,4rem);margin-bottom:16px}
+.cta-box p{max-width:480px;margin:0 auto 28px;font-weight:600;opacity:.85}
+.cta-box .btn-primary{background:#0a0a0a;color:var(--brand)}
+/* footer */
+footer{border-top:1px solid var(--line);padding:56px 0 30px;background:var(--bg-soft)}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px;margin-bottom:40px}
+.foot-grid p{color:var(--muted);font-size:.92rem;margin-top:12px;max-width:280px}
+.foot-col h4{font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.foot-col a{display:block;color:var(--muted);font-size:.94rem;padding:5px 0}
+.foot-col a:hover{color:var(--text)}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;flex-wrap:wrap;gap:12px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){
+  .nav-links{display:none}.hamburger{display:grid}
+  .work,.proc,.team{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .srv{grid-template-columns:40px 1fr;gap:16px}.srv .arrow{display:none}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .nav-right .btn-primary{display:none}
+  .work,.proc,.team{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#"><span class="mark">V</span> Vertex</a>
+    <nav class="nav-links">
+      <a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#team">Team</a>
+    </nav>
+    <div class="nav-right">
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">🌙</button>
+      <a href="#contact" class="btn btn-primary" style="padding:11px 22px">Start a project</a>
+      <button class="icon-btn hamburger" id="hamBtn" aria-label="Menu">☰</button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#team">Team</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="blob"></div>
+  <div class="wrap">
+    <span class="eyebrow">Digital studio · Est. 2016</span>
+    <h1 class="big reveal">We build <span class="hl">bold</span> brands for the <span class="out">ambitious</span>.</h1>
+    <div class="row">
+      <p class="lead reveal">Vertex is a compact studio of designers and engineers crafting brands, websites and products that move the needle.</p>
+      <div class="hero-cta reveal">
+        <a href="#work" class="btn btn-ghost">See our work</a>
+        <a href="#contact" class="btn btn-primary">Start a project →</a>
+      </div>
+    </div>
+  </div>
+  <div class="ticker">
+    <div class="row"><span>Branding</span><span>◆</span><span>Web Design</span><span>◆</span><span>Product</span><span>◆</span><span>Motion</span><span>◆</span><span>Strategy</span></div>
+  </div>
+</section>
+
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><span class="eyebrow">What we do</span><h2>Services</h2></div><p>Full-service, but never bloated. We take on the work that makes the biggest difference.</p></div>
+    <div class="services">
+      <div class="srv reveal"><div class="no">01</div><div><h3>Brand Identity</h3><p>Naming, logo systems, visual language and guidelines that make you unmistakable.</p></div><div class="arrow">↗</div></div>
+      <div class="srv reveal"><div class="no">02</div><div><h3>Web Design & Build</h3><p>High-converting marketing sites and web apps, designed and shipped end-to-end.</p></div><div class="arrow">↗</div></div>
+      <div class="srv reveal"><div class="no">03</div><div><h3>Product Design</h3><p>Research, UX and interface design for products your users won't want to put down.</p></div><div class="arrow">↗</div></div>
+      <div class="srv reveal"><div class="no">04</div><div><h3>Motion & 3D</h3><p>Animation, interaction and 3D that give your brand energy and set it apart.</p></div><div class="arrow">↗</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="work" style="background:var(--bg-soft)">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><span class="eyebrow">Selected work</span><h2>Recent projects</h2></div><p>A few things we've shipped for clients we love.</p></div>
+    <div class="work">
+      <div class="case reveal"><div class="thumb">HALO</div><div class="meta"><div><small>Fintech</small><h3>Halo Finance</h3></div><span class="tag">Brand + Web</span></div></div>
+      <div class="case reveal"><div class="thumb">VERDANT</div><div class="meta"><div><small>Climate</small><h3>Verdant</h3></div><span class="tag">Identity</span></div></div>
+      <div class="case reveal"><div class="thumb">ORBIT</div><div class="meta"><div><small>SaaS</small><h3>Orbit</h3></div><span class="tag">Product</span></div></div>
+      <div class="case reveal"><div class="thumb">CADENCE</div><div class="meta"><div><small>Music</small><h3>Cadence</h3></div><span class="tag">Web + Motion</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat reveal"><b>120<span>+</span></b><small>Projects delivered</small></div>
+      <div class="stat reveal"><b>9<span>×</span></b><small>Avg. conversion lift</small></div>
+      <div class="stat reveal"><b>4<span>★</span> awards</b><small>Awwwards & CSSDA</small></div>
+      <div class="stat reveal"><b>10<span>yr</span></b><small>In the game</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="process" style="background:var(--bg-soft)">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><span class="eyebrow">How we work</span><h2>The process</h2></div><p>A clear, collaborative path from kickoff to launch — no black boxes.</p></div>
+    <div class="proc">
+      <div class="pstep reveal"><div class="n">1</div><h3>Discover</h3><p>We dig into your goals, market and users to find the real opportunity.</p></div>
+      <div class="pstep reveal"><div class="n">2</div><h3>Design</h3><p>Concepts, systems and interfaces — refined together, fast.</p></div>
+      <div class="pstep reveal"><div class="n">3</div><h3>Build</h3><p>Pixel-perfect, performant code that's a joy to hand over.</p></div>
+      <div class="pstep reveal"><div class="n">4</div><h3>Launch</h3><p>We ship, measure and iterate so results keep climbing.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="team">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><span class="eyebrow">The people</span><h2>Small team, big output</h2></div><p>Senior by default. You work directly with the people doing the work.</p></div>
+    <div class="team">
+      <div class="member reveal"><div class="ph">JS</div><b>Jordan Salt</b><small>Founder, Design</small></div>
+      <div class="member reveal"><div class="ph">RK</div><b>Rae Kim</b><small>Creative Director</small></div>
+      <div class="member reveal"><div class="ph">MB</div><b>Marco Bianchi</b><small>Lead Engineer</small></div>
+      <div class="member reveal"><div class="ph">NA</div><b>Nadia Amari</b><small>Motion & 3D</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <h2>Let's make something<br>worth talking about.</h2>
+      <p>Have a project in mind? Tell us what you're building and we'll be in touch within 24 hours.</p>
+      <a href="mailto:hello@vertex.studio" class="btn btn-primary">hello@vertex.studio →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><a class="logo" href="#"><span class="mark">V</span> Vertex</a><p>A digital studio designing brands, websites and products for ambitious companies.</p></div>
+      <div class="foot-col"><h4>Studio</h4><a href="#work">Work</a><a href="#services">Services</a><a href="#team">Team</a><a href="#">Careers</a></div>
+      <div class="foot-col"><h4>Connect</h4><a href="#">Instagram</a><a href="#">Dribbble</a><a href="#">LinkedIn</a><a href="#">Twitter</a></div>
+      <div class="foot-col"><h4>Contact</h4><a href="mailto:hello@vertex.studio">hello@vertex.studio</a><a href="#">+1 (555) 200-4416</a></div>
+    </div>
+    <div class="foot-bottom"><span>© <span id="year"></span> Vertex Studio. All rights reserved.</span><span>Made with LaunchKit</span></div>
+  </div>
+</footer>
+
+<script>
+const root=document.documentElement, tb=document.getElementById('themeBtn');
+function setTheme(t){root.setAttribute('data-theme',t);tb.textContent=t==='dark'?'🌙':'☀️';try{localStorage.setItem('vertex-theme',t)}catch(e){}}
+tb.addEventListener('click',()=>setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark'));
+try{const s=localStorage.getItem('vertex-theme');if(s)setTheme(s);}catch(e){}
+const ham=document.getElementById('hamBtn'),mm=document.getElementById('mobileMenu');
+ham.addEventListener('click',()=>mm.classList.toggle('open'));
+mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mm.classList.remove('open')));
+document.getElementById('year').textContent=new Date().getFullYear();
+const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

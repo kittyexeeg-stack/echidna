@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<!--
+  ============================================================
+  SUMMIT — Event / Webinar / Conference Landing Page Template
+  Part of the LaunchKit bundle. Single-file, zero dependencies.
+  Edit brand/text & schedule inline · colors in :root.
+  Set the countdown date in the <script> (EVENT_DATE).
+  License: see LICENSE.txt.
+  ============================================================
+-->
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Summit 2026 — The Conference for Builders</title>
+<meta name="description" content="Summit 2026 brings together 2,000 builders for two days of talks, workshops and connection. Get your ticket before they sell out." />
+<meta name="keywords" content="conference, event, webinar, summit, tickets, speakers" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Summit 2026 — The Conference for Builders" />
+<meta property="og:description" content="Two days of talks, workshops and connection for people who build." />
+<meta property="og:image" content="og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23120a2e'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23f472b6' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23a78bfa'/%3E%3C/svg%3E" />
+<style>
+:root{
+  --brand:#a78bfa; --brand-2:#f472b6; --brand-3:#22d3ee;
+  --bg:#0a0718; --bg-soft:#120d29; --card-solid:#171034;
+  --text:#f2eefc; --muted:#a99fce; --line:#271e4d;
+  --radius:16px; --maxw:1140px;
+  --shadow:0 24px 60px -26px rgba(0,0,0,.7);
+  --font:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+}
+:root[data-theme="light"]{
+  --bg:#f7f5ff; --bg-soft:#ffffff; --card-solid:#ffffff;
+  --text:#16103a; --muted:#5f5788; --line:#e7e2fb;
+  --shadow:0 24px 60px -30px rgba(90,60,180,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;width:100%}
+a{color:inherit;text-decoration:none}
+img,svg{max-width:100%;display:block}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;font-weight:800}
+h2{font-size:clamp(2rem,4.6vw,3rem)}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--brand-2);margin-bottom:16px}
+.muted{color:var(--muted)}
+.grad{background:linear-gradient(120deg,var(--brand),var(--brand-2),var(--brand-3));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.98rem;padding:14px 26px;border-radius:12px;border:1px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .15s,background .2s;white-space:nowrap}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 12px 34px -10px var(--brand-2)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:var(--brand)}
+/* nav */
+header.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 80%,transparent);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem}
+.logo .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff}
+.nav-links{display:flex;align-items:center;gap:26px}
+.nav-links a{color:var(--muted);font-weight:600;font-size:.94rem}
+.nav-links a:hover{color:var(--text)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.icon-btn{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer;display:grid;place-items:center}
+.hamburger{display:none}
+.mobile-menu{display:none;position:fixed;inset:70px 0 auto 0;background:var(--bg);border-bottom:1px solid var(--line);padding:18px 22px;flex-direction:column;gap:6px;z-index:49}
+.mobile-menu.open{display:flex}
+.mobile-menu a{padding:12px 4px;font-weight:600;border-bottom:1px solid var(--line)}
+/* hero */
+.hero{padding:clamp(50px,7vw,90px) 0 60px;text-align:center;position:relative;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.4;pointer-events:none}
+.orb.a{width:400px;height:400px;background:var(--brand);top:-120px;left:-40px}
+.orb.b{width:360px;height:360px;background:var(--brand-2);top:20px;right:-60px;opacity:.35}
+.orb.c{width:300px;height:300px;background:var(--brand-3);bottom:-140px;left:40%;opacity:.25}
+.hero .wrap{position:relative;z-index:1}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg-soft);font-size:.86rem;font-weight:600;margin-bottom:22px}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--brand-2);box-shadow:0 0 0 4px rgba(244,114,182,.2)}
+.hero h1{font-size:clamp(2.6rem,7.5vw,5.6rem);margin-bottom:18px;line-height:1}
+.hero .info{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;color:var(--muted);font-size:1.02rem;margin-bottom:34px}
+.hero .info b{color:var(--text)}
+/* countdown */
+.count{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:0 auto 34px}
+.cbox{min-width:92px;padding:18px 10px;border-radius:16px;border:1px solid var(--line);background:var(--card-solid);box-shadow:var(--shadow)}
+.cbox b{display:block;font-size:2.4rem;font-weight:800;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cbox small{display:block;color:var(--muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.12em;margin-top:8px}
+.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+/* logos */
+.sponsors-strip{padding:34px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sponsors-strip p{text-align:center;color:var(--muted);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:20px}
+.sponsors-strip .row{display:flex;flex-wrap:wrap;gap:38px;justify-content:center;align-items:center;opacity:.7}
+.sponsors-strip span{font-weight:800;font-size:1.15rem}
+/* sections */
+.sec{padding:clamp(56px,8vw,96px) 0}
+.sec-head{max-width:620px;margin:0 auto 50px;text-align:center}
+.sec-head p{color:var(--muted);margin-top:14px;font-size:1.05rem}
+/* speakers */
+.speakers{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.spk{background:var(--card-solid);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .2s,border-color .2s}
+.spk:hover{transform:translateY(-5px);border-color:var(--brand)}
+.spk .ph{aspect-ratio:1;display:grid;place-items:center;font-weight:800;font-size:2rem;color:#fff}
+.spk:nth-child(1) .ph{background:linear-gradient(140deg,#a78bfa,#f472b6)}
+.spk:nth-child(2) .ph{background:linear-gradient(140deg,#22d3ee,#a78bfa)}
+.spk:nth-child(3) .ph{background:linear-gradient(140deg,#f472b6,#fb923c)}
+.spk:nth-child(4) .ph{background:linear-gradient(140deg,#34d399,#22d3ee)}
+.spk:nth-child(5) .ph{background:linear-gradient(140deg,#818cf8,#22d3ee)}
+.spk:nth-child(6) .ph{background:linear-gradient(140deg,#fb7185,#a78bfa)}
+.spk:nth-child(7) .ph{background:linear-gradient(140deg,#fbbf24,#f472b6)}
+.spk:nth-child(8) .ph{background:linear-gradient(140deg,#4ade80,#818cf8)}
+.spk .m{padding:16px 18px}
+.spk .m b{display:block;font-size:1.05rem}.spk .m small{color:var(--muted)}
+/* agenda */
+.agenda{max-width:820px;margin:0 auto}
+.day-tabs{display:flex;gap:10px;justify-content:center;margin-bottom:30px}
+.day-tabs button{padding:10px 22px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-weight:700;cursor:pointer;transition:.2s}
+.day-tabs button.active{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border-color:transparent}
+.slot{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+.slot .time{color:var(--brand-2);font-weight:700;font-variant-numeric:tabular-nums}
+.slot h3{font-size:1.15rem;margin-bottom:4px}
+.slot p{color:var(--muted);font-size:.92rem}
+.day-panel{display:none}.day-panel.show{display:block}
+/* tickets */
+.tickets{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.ticket{background:var(--card-solid);border:1px solid var(--line);border-radius:18px;padding:30px 26px;display:flex;flex-direction:column}
+.ticket.pop{border-color:var(--brand);box-shadow:var(--shadow);position:relative}
+.ticket.pop::before{content:'Best value';position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-size:.72rem;font-weight:700;padding:5px 14px;border-radius:999px}
+.ticket h3{font-size:1.1rem;margin-bottom:6px}
+.ticket .amt{font-size:2.6rem;font-weight:800;letter-spacing:-.03em;margin:8px 0}
+.ticket .amt small{font-size:1rem;color:var(--muted);font-weight:600}
+.ticket ul{list-style:none;margin:18px 0 24px;display:flex;flex-direction:column;gap:11px;flex:1}
+.ticket li{display:flex;gap:10px;color:var(--muted);font-size:.94rem}
+.ticket li::before{content:'✓';color:var(--brand-2);font-weight:800}
+/* faq */
+.faq{max-width:760px;margin:0 auto}
+.qa{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;background:var(--card-solid);overflow:hidden}
+.qa button{width:100%;text-align:left;padding:18px 22px;background:none;border:none;color:var(--text);font-weight:700;font-size:1.02rem;cursor:pointer;display:flex;justify-content:space-between;gap:12px}
+.qa .ans{max-height:0;overflow:hidden;transition:max-height .3s}
+.qa .ans p{padding:0 22px 20px;color:var(--muted)}
+.qa.open .ans{max-height:240px}
+.qa .plus{transition:transform .3s}.qa.open .plus{transform:rotate(45deg)}
+/* cta */
+.cta{padding:clamp(56px,7vw,90px) 0}
+.cta-box{position:relative;overflow:hidden;border-radius:26px;padding:clamp(44px,7vw,80px) 30px;text-align:center;background:linear-gradient(135deg,var(--brand),var(--brand-2))}
+.cta-box h2{color:#fff;font-size:clamp(2rem,5vw,3.4rem);margin-bottom:14px}
+.cta-box p{color:#fff;opacity:.92;max-width:520px;margin:0 auto 28px}
+.cta-box .btn-primary{background:#fff;color:var(--brand-2);box-shadow:0 12px 30px -8px rgba(0,0,0,.35)}
+.cta-orb{position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.16);filter:blur(20px)}
+.cta-orb.x{top:-120px;left:-60px}.cta-orb.y{bottom:-140px;right:-40px}
+/* footer */
+footer{border-top:1px solid var(--line);padding:56px 0 30px;background:var(--bg-soft)}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px;margin-bottom:40px}
+.foot-grid p{color:var(--muted);font-size:.92rem;margin-top:12px;max-width:280px}
+.foot-col h4{font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.foot-col a{display:block;color:var(--muted);font-size:.94rem;padding:5px 0}
+.foot-col a:hover{color:var(--text)}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;flex-wrap:wrap;gap:12px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){
+  .nav-links{display:none}.hamburger{display:grid}
+  .speakers{grid-template-columns:1fr 1fr}
+  .tickets{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .nav-right .btn-primary{display:none}
+  .speakers{grid-template-columns:1fr 1fr}
+  .cbox{min-width:72px;padding:14px 6px}.cbox b{font-size:1.8rem}
+  .slot{grid-template-columns:88px 1fr;gap:12px}
+  .foot-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#"><span class="mark">◉</span> Summit</a>
+    <nav class="nav-links">
+      <a href="#speakers">Speakers</a><a href="#agenda">Agenda</a><a href="#tickets">Tickets</a><a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-right">
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">🌙</button>
+      <a href="#tickets" class="btn btn-primary" style="padding:11px 22px">Get tickets</a>
+      <button class="icon-btn hamburger" id="hamBtn" aria-label="Menu">☰</button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#speakers">Speakers</a><a href="#agenda">Agenda</a><a href="#tickets">Tickets</a><a href="#faq">FAQ</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+  <div class="wrap">
+    <span class="pill"><span class="dot"></span> In-person + livestream</span>
+    <h1>SUMMIT <span class="grad">2026</span></h1>
+    <div class="info"><span>📅 <b>Sept 18–19, 2026</b></span><span>📍 <b>Lisbon + Online</b></span><span>🎤 <b>32 speakers</b></span></div>
+    <div class="count" id="countdown">
+      <div class="cbox"><b id="cd-d">00</b><small>Days</small></div>
+      <div class="cbox"><b id="cd-h">00</b><small>Hours</small></div>
+      <div class="cbox"><b id="cd-m">00</b><small>Minutes</small></div>
+      <div class="cbox"><b id="cd-s">00</b><small>Seconds</small></div>
+    </div>
+    <div class="hero-cta">
+      <a href="#tickets" class="btn btn-primary">Get your ticket →</a>
+      <a href="#agenda" class="btn btn-ghost">View agenda</a>
+    </div>
+  </div>
+</section>
+
+<section class="sponsors-strip">
+  <div class="wrap">
+    <p>Backed by</p>
+    <div class="row"><span>Northwind</span><span>Lumen</span><span>Skybound</span><span>Everly</span><span>Portico</span><span>Vantage</span></div>
+  </div>
+</section>
+
+<section class="sec" id="speakers">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">Speakers</span><h2>Learn from the best in the field</h2><p>Founders, engineers and creators sharing what actually works — no fluff.</p></div>
+    <div class="speakers">
+      <div class="spk reveal"><div class="ph">EA</div><div class="m"><b>Elena Astor</b><small>CEO, Northwind</small></div></div>
+      <div class="spk reveal"><div class="ph">DK</div><div class="m"><b>David Koh</b><small>VP Eng, Lumen</small></div></div>
+      <div class="spk reveal"><div class="ph">PR</div><div class="m"><b>Priya Rao</b><small>Founder, Everly</small></div></div>
+      <div class="spk reveal"><div class="ph">MJ</div><div class="m"><b>Marcus Jung</b><small>Design, Skybound</small></div></div>
+      <div class="spk reveal"><div class="ph">SL</div><div class="m"><b>Sofia Lund</b><small>Author & Advisor</small></div></div>
+      <div class="spk reveal"><div class="ph">TN</div><div class="m"><b>Tomas Neri</b><small>CTO, Portico</small></div></div>
+      <div class="spk reveal"><div class="ph">AW</div><div class="m"><b>Amara West</b><small>Head of AI, Vantage</small></div></div>
+      <div class="spk reveal"><div class="ph">Ric</div><div class="m"><b>R. Idris</b><small>Investor, Foundry</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="agenda" style="background:var(--bg-soft)">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">Agenda</span><h2>Two days, packed with value</h2></div>
+    <div class="agenda">
+      <div class="day-tabs reveal">
+        <button class="active" data-day="1">Day 1 · Sept 18</button>
+        <button data-day="2">Day 2 · Sept 19</button>
+      </div>
+      <div class="day-panel show" data-day="1">
+        <div class="slot"><div class="time">09:00</div><div><h3>Doors & coffee</h3><p>Registration, badge pickup and morning networking.</p></div></div>
+        <div class="slot"><div class="time">10:00</div><div><h3>Opening keynote: The next decade of building</h3><p>Elena Astor on where product and AI are heading.</p></div></div>
+        <div class="slot"><div class="time">11:30</div><div><h3>Workshop: Shipping faster without breaking</h3><p>Hands-on session with the Lumen engineering team.</p></div></div>
+        <div class="slot"><div class="time">13:00</div><div><h3>Lunch & lightning talks</h3><p>Ten founders, five minutes each. Big ideas, fast.</p></div></div>
+        <div class="slot"><div class="time">15:00</div><div><h3>Panel: Building brands people trust</h3><p>Design and marketing leaders in conversation.</p></div></div>
+        <div class="slot"><div class="time">18:00</div><div><h3>Opening night party</h3><p>Food, music and good company on the rooftop.</p></div></div>
+      </div>
+      <div class="day-panel" data-day="2">
+        <div class="slot"><div class="time">09:30</div><div><h3>Morning keynote: Designing for scale</h3><p>Marcus Jung on systems that grow with you.</p></div></div>
+        <div class="slot"><div class="time">11:00</div><div><h3>Workshop: Practical AI for teams</h3><p>Amara West on shipping AI features that stick.</p></div></div>
+        <div class="slot"><div class="time">13:00</div><div><h3>Lunch & mentor tables</h3><p>Book a table with a speaker and go deep.</p></div></div>
+        <div class="slot"><div class="time">14:30</div><div><h3>Fireside: From zero to Series A</h3><p>Priya Rao in conversation with R. Idris.</p></div></div>
+        <div class="slot"><div class="time">16:30</div><div><h3>Closing keynote & farewell</h3><p>The big takeaways and a look at Summit 2027.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="tickets">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">Tickets</span><h2>Grab your seat before they're gone</h2><p>Prices rise as we get closer. Every ticket includes talks, workshops and meals.</p></div>
+    <div class="tickets">
+      <div class="ticket reveal">
+        <h3>Livestream</h3>
+        <div class="amt">$49 <small>/ pass</small></div>
+        <p class="muted">Join from anywhere.</p>
+        <ul><li>All talks, live & on-demand</li><li>Digital swag pack</li><li>Community Discord access</li></ul>
+        <a href="#" class="btn btn-ghost" style="justify-content:center">Choose Livestream</a>
+      </div>
+      <div class="ticket pop reveal">
+        <h3>In-person</h3>
+        <div class="amt">$299 <small>/ pass</small></div>
+        <p class="muted">The full experience.</p>
+        <ul><li>Everything in Livestream</li><li>2 days on-site + workshops</li><li>Lunch, coffee & party</li><li>Speaker networking</li></ul>
+        <a href="#" class="btn btn-primary" style="justify-content:center">Get In-person →</a>
+      </div>
+      <div class="ticket reveal">
+        <h3>VIP</h3>
+        <div class="amt">$599 <small>/ pass</small></div>
+        <p class="muted">Front-row everything.</p>
+        <ul><li>Everything in In-person</li><li>Front-row reserved seating</li><li>Speaker dinner invite</li><li>Premium swag box</li></ul>
+        <a href="#" class="btn btn-ghost" style="justify-content:center">Choose VIP</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq" style="background:var(--bg-soft)">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">FAQ</span><h2>Everything you need to know</h2></div>
+    <div class="faq">
+      <div class="qa reveal"><button>Where is Summit 2026 held? <span class="plus">＋</span></button><div class="ans"><p>At the Lisbon Congress Centre, with a full high-quality livestream for remote attendees worldwide.</p></div></div>
+      <div class="qa reveal"><button>Can I get a refund? <span class="plus">＋</span></button><div class="ans"><p>Yes — full refunds up to 30 days before the event, and you can transfer your ticket to a colleague anytime.</p></div></div>
+      <div class="qa reveal"><button>Are talks recorded? <span class="plus">＋</span></button><div class="ans"><p>All main-stage talks are recorded and available on-demand to every ticket holder within a week.</p></div></div>
+      <div class="qa reveal"><button>Do you offer group discounts? <span class="plus">＋</span></button><div class="ans"><p>Teams of 5+ get 20% off. Email tickets@summit.events and we'll sort you out.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <div class="cta-orb x"></div><div class="cta-orb y"></div>
+      <div style="position:relative;z-index:1">
+        <h2>Don't miss Summit 2026</h2>
+        <p>2,000 builders. 32 speakers. Two days that could change your trajectory. Save your seat today.</p>
+        <a href="#tickets" class="btn btn-primary">Get your ticket →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><a class="logo" href="#"><span class="mark">◉</span> Summit</a><p>The annual conference for people who build. Talks, workshops and connection.</p></div>
+      <div class="foot-col"><h4>Event</h4><a href="#speakers">Speakers</a><a href="#agenda">Agenda</a><a href="#tickets">Tickets</a><a href="#">Venue</a></div>
+      <div class="foot-col"><h4>More</h4><a href="#">Sponsor us</a><a href="#">Code of conduct</a><a href="#">Past events</a></div>
+      <div class="foot-col"><h4>Contact</h4><a href="mailto:hello@summit.events">hello@summit.events</a><a href="#">Twitter</a><a href="#">LinkedIn</a></div>
+    </div>
+    <div class="foot-bottom"><span>© <span id="year"></span> Summit Events. All rights reserved.</span><span>Made with LaunchKit</span></div>
+  </div>
+</footer>
+
+<script>
+/* ===== Countdown — change EVENT_DATE to your event date ===== */
+const EVENT_DATE = new Date('2026-09-18T09:00:00');
+function tick(){
+  const diff = Math.max(0, EVENT_DATE - new Date());
+  const d=Math.floor(diff/86400000), h=Math.floor(diff/3600000)%24, m=Math.floor(diff/60000)%60, s=Math.floor(diff/1000)%60;
+  const p=n=>String(n).padStart(2,'0');
+  document.getElementById('cd-d').textContent=p(d);
+  document.getElementById('cd-h').textContent=p(h);
+  document.getElementById('cd-m').textContent=p(m);
+  document.getElementById('cd-s').textContent=p(s);
+}
+tick(); setInterval(tick,1000);
+/* agenda tabs */
+document.querySelectorAll('.day-tabs button').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('.day-tabs button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const d=btn.dataset.day;
+  document.querySelectorAll('.day-panel').forEach(p=>p.classList.toggle('show',p.dataset.day===d));
+}));
+/* theme */
+const root=document.documentElement, tb=document.getElementById('themeBtn');
+function setTheme(t){root.setAttribute('data-theme',t);tb.textContent=t==='dark'?'🌙':'☀️';try{localStorage.setItem('summit-theme',t)}catch(e){}}
+tb.addEventListener('click',()=>setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark'));
+try{const s=localStorage.getItem('summit-theme');if(s)setTheme(s);}catch(e){}
+/* menu + faq + year + reveal */
+const ham=document.getElementById('hamBtn'),mm=document.getElementById('mobileMenu');
+ham.addEventListener('click',()=>mm.classList.toggle('open'));
+mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mm.classList.remove('open')));
+document.querySelectorAll('.qa button').forEach(b=>b.addEventListener('click',()=>b.parentElement.classList.toggle('open')));
+document.getElementById('year').textContent=new Date().getFullYear();
+const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
