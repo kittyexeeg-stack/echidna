@@ -400,7 +400,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 34px;margin-top:40px}
           <option data-en="Other">Другое</option>
         </select>
         <textarea name="msg" data-ph-en="Tell us about your idea..." placeholder="Расскажите про идею..."></textarea>
-        <button type="submit" class="btn btn-primary magnetic" style="width:100%;justify-content:center" data-en="Send request →">Отправить заявку →</button>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center" data-en="Send request →">Отправить заявку →</button>
       </form>
     </div>
   </div>
@@ -497,8 +497,11 @@ document.querySelectorAll('.count').forEach(el=>cio.observe(el));
 /* ================= SMOOTH magnetic + tilt (rAF lerp, no jitter) ================= */
 if(HOVER && !RM){
   const mags = [...document.querySelectorAll('.magnetic')].map(el=>({el,tx:0,ty:0,cx:0,cy:0,strength:.3}));
+  const CAP=12; // максимум сдвига, чтобы кнопки не «уезжали»
   mags.forEach(m=>{
-    m.el.addEventListener('mousemove',ev=>{ const r=m.el.getBoundingClientRect(); m.tx=(ev.clientX-r.left-r.width/2)*m.strength; m.ty=(ev.clientY-r.top-r.height/2)*(m.strength+.1); },{passive:true});
+    m.el.addEventListener('mousemove',ev=>{ const r=m.el.getBoundingClientRect();
+      m.tx=Math.max(-CAP,Math.min(CAP,(ev.clientX-r.left-r.width/2)*m.strength));
+      m.ty=Math.max(-CAP,Math.min(CAP,(ev.clientY-r.top-r.height/2)*(m.strength+.1))); },{passive:true});
     m.el.addEventListener('mouseleave',()=>{ m.tx=0; m.ty=0; },{passive:true});
   });
   const tilts = [...document.querySelectorAll('.tilt')].map(el=>({el,trx:0,try_:0,crx:0,cry:0}));
@@ -623,10 +626,35 @@ if(HOVER && !RM){
   requestAnimationFrame(frame);
 })();
 
-/* ================= form / marquee / year ================= */
-function submitForm(e){ e.preventDefault();
-  const en=document.documentElement.lang==='en';
-  alert(en? 'Thanks! This is a demo form — connect it to Telegram or Formspree to receive requests.' : 'Спасибо! Это демо-форма — подключите её к Telegram или Formspree, чтобы получать заявки.');
+/* ================= form → Telegram ================= */
+/* Заявки приходят в Telegram. TG_TOKEN = токен бота от @BotFather, TG_CHAT = твой chat_id */
+const TG_TOKEN = "PASTE_BOT_TOKEN";
+const TG_CHAT  = "PASTE_CHAT_ID";
+async function submitForm(e){ e.preventDefault();
+  const f=e.target, en=document.documentElement.lang==='en';
+  const btn=f.querySelector('button[type=submit]');
+  if(TG_TOKEN.indexOf('PASTE')===0){
+    location.href='https://t.me/ximeraAttack'; return false;   // пока бот не подключён — ведём в личку
+  }
+  const d=new FormData(f);
+  const text='🆕 Заявка с сайта Echidna\n'+
+    '👤 Имя: '+(d.get('name')||'-')+'\n'+
+    '📞 Контакт: '+(d.get('contact')||'-')+'\n'+
+    '📦 Тип: '+(d.get('type')||'-')+'\n'+
+    '💬 Сообщение: '+(d.get('msg')||'-');
+  const old=btn.textContent; btn.disabled=true; btn.textContent=en?'Sending…':'Отправляем…';
+  try{
+    const r=await fetch('https://api.telegram.org/bot'+TG_TOKEN+'/sendMessage',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({chat_id:TG_CHAT,text:text})});
+    const j=await r.json(); if(!j.ok) throw 0;
+    btn.textContent=en?'✓ Sent! We will reply soon':'✓ Отправлено! Скоро ответим';
+    f.reset();
+    setTimeout(()=>{ btn.textContent=old; btn.disabled=false; },5000);
+  }catch(err){
+    btn.textContent=old; btn.disabled=false;
+    alert(en?'Sending failed. Please write us on Telegram: @ximeraAttack':'Не удалось отправить. Напишите нам в Telegram: @ximeraAttack');
+  }
   return false;
 }
 (function(){ const m=document.getElementById('marquee'); m.innerHTML+=m.innerHTML; })();
