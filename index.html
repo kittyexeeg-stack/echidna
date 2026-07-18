@@ -109,11 +109,12 @@ body.loaded .intro{opacity:1;transform:none;transition:opacity .9s var(--ease),t
 @keyframes wheel{0%{opacity:0;top:7px}30%{opacity:1}70%{opacity:1}100%{opacity:0;top:18px}}
 .hero .wrap{position:relative;z-index:1}
 /* ---------- marquee ---------- */
-.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;overflow:hidden;white-space:nowrap;background:var(--bg2)}
-.marquee-track{display:inline-flex;animation:scrollx 32s linear infinite}
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:42px 0;overflow:hidden;white-space:nowrap;background:var(--bg2)}
+.marquee-track{display:inline-flex;align-items:center;animation:scrollx 30s linear infinite}
 .marquee:hover .marquee-track{animation-play-state:paused}
-.marquee-track span{font-family:var(--display);font-weight:600;font-size:1.25rem;padding:0 26px;color:var(--muted)}
-.marquee-track span.dot{color:var(--v)}
+.wchip{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;margin:0 30px;border-radius:50%;background:var(--surface);border:1px solid var(--line);color:var(--c);transform:translateY(var(--wy,0));transition:transform .35s var(--ease),border-color .3s,box-shadow .3s;backdrop-filter:blur(6px);cursor:pointer}
+.wchip:hover{transform:translateY(var(--wy,0)) scale(1.18);border-color:var(--v);box-shadow:0 12px 30px -10px var(--v)}
+.wchip svg{width:26px;height:26px}
 @keyframes scrollx{to{transform:translateX(-50%)}}
 /* ---------- sections ---------- */
 section{position:relative}
@@ -277,7 +278,6 @@ footer{border-top:1px solid var(--line);padding:56px 0 34px;margin-top:40px}
     <span class="chip intro intro-hide"><span class="pulse"></span><span data-en="Available for new projects">Открыты для новых проектов</span></span>
     <h1 id="heroTitle" class="intro intro-hide" data-en='We craft <span class="grad">incredibly&nbsp;beautiful</span> websites'>Создаём <span class="grad">невероятно&nbsp;красивые</span> сайты</h1>
     <div class="rot-line intro intro-hide">
-      <span class="muted" data-en="and also">и ещё</span>
       <span class="rot grad" id="rotator"><b>Telegram-ботов</b></span>
     </div>
     <p class="lead intro intro-hide" data-en="Websites, landing pages, online stores and Telegram bots — made to order, with design people remember. From idea to launch, we build it beautifully.">Сайты, лендинги, интернет-магазины и Telegram-боты под заказ — с дизайном, который запоминается. От идеи до запуска — делаем красиво.</p>
@@ -285,19 +285,19 @@ footer{border-top:1px solid var(--line);padding:56px 0 34px;margin-top:40px}
       <a href="#contact" class="btn btn-primary magnetic" data-en="Start a project →">Обсудить проект →</a>
       <a href="#work" class="btn btn-ghost magnetic" data-en="View our work">Смотреть работы</a>
     </div>
-    <div class="scroll-ind intro intro-hide"><span class="mouse"></span><span data-en="Scroll">Листайте</span></div>
+    <div class="scroll-ind intro intro-hide"><span class="mouse"></span></div>
   </div>
 </section>
 
 <!-- ============ MARQUEE ============ -->
 <div class="marquee">
   <div class="marquee-track" id="marquee">
-    <span data-en="Web Design">Веб-дизайн</span><span class="dot">✦</span>
-    <span data-en="Telegram Bots">Telegram-боты</span><span class="dot">✦</span>
-    <span data-en="Landing Pages">Лендинги</span><span class="dot">✦</span>
-    <span data-en="Online Stores">Интернет-магазины</span><span class="dot">✦</span>
-    <span data-en="Web Apps">Веб-приложения</span><span class="dot">✦</span>
-    <span data-en="Animations">Анимации</span><span class="dot">✦</span>
+    <span class="wchip" style="--wy:0px" title="Веб-дизайн"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13L16.5 5.5 2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg></span>
+    <span class="wchip" style="--wy:26px" title="Telegram-боты"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 5L2 12l7 2 2 7 3-5 5 4z"/></svg></span>
+    <span class="wchip" style="--wy:26px" title="Лендинги"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg></span>
+    <span class="wchip" style="--wy:0px" title="Интернет-магазины"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 002 1.6h9.7a2 2 0 002-1.6L23 6H6"/></svg></span>
+    <span class="wchip" style="--wy:-26px" title="Веб-приложения"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+    <span class="wchip" style="--wy:-26px" title="Анимации"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.9 2.6L22.5 18l-2.6.9L19 21.5l-.9-2.6L15.5 18l2.6-.9z"/></svg></span>
   </div>
 </div>
 
@@ -322,7 +322,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 34px;margin-top:40px}
 <!-- ============ WORK (ORBIT) ============ -->
 <section class="sec" id="work" style="background:var(--bg2)">
   <div class="wrap">
-    <div class="sec-head center rv">
+    <div class="sec-head center rv" id="workHead">
       <span class="eyebrow" data-en="Selected work">Избранные работы</span>
       <h2 data-en='Real examples on <span class="grad">their own orbit</span>'>Реальные примеры — <span class="grad">на своей орбите</span></h2>
       <p data-en="Six live, working pages orbiting the studio. Hover any of them to stop the orbit and open a live preview.">Шесть живых рабочих страниц вращаются вокруг студии. Наведите на любую — орбита остановится, и откроется живой просмотр.</p>
@@ -622,7 +622,44 @@ if(HOVER && !RM){
       o.x=o.hx; o.y=o.hy; return o;
     });
   }
+  /* ---- фигуры из частиц (скобки {} и круги), как у Antigravity ---- */
+  let shapes=[];
+  function glyphPoints(ch){
+    const oc=document.createElement('canvas'); oc.width=420; oc.height=780;
+    const c=oc.getContext('2d');
+    c.font='700 620px "Space Grotesk",Arial,sans-serif';
+    c.textAlign='center'; c.textBaseline='middle';
+    c.fillText(ch,210,390);
+    const d=c.getImageData(0,0,420,780).data, pts=[];
+    for(let y=0;y<780;y+=13)for(let x=0;x<420;x+=13){
+      if(d[(y*420+x)*4+3]>128) pts.push({ox:(x-210),oy:(y-390)});
+    }
+    return pts;
+  }
+  function flowerPoints(){ const p=[];
+    for(let k=0;k<6;k++){ const a=k/6*6.283, cx=Math.cos(a)*130, cy=Math.sin(a)*130;
+      for(let i=0;i<26;i++){ const b=i/26*6.283; p.push({ox:cx+Math.cos(b)*62, oy:cy+Math.sin(b)*62}); } }
+    return p;
+  }
+  function buildShapes(){
+    shapes=[];
+    if(!HOVER || W<1100) return;
+    const hero=document.getElementById('heroTitle'), wh=document.getElementById('workHead');
+    const sc=.44;
+    if(hero){
+      shapes.push({el:hero, side:-1, gap:170, pts:glyphPoints('{').map(p=>({ox:p.ox*sc,oy:p.oy*sc}))});
+      shapes.push({el:hero, side: 1, gap:170, pts:glyphPoints('}').map(p=>({ox:p.ox*sc,oy:p.oy*sc}))});
+    }
+    if(wh) shapes.push({el:wh, side:0, gap:0, pts:flowerPoints()});
+    for(const sh of shapes){
+      sh.parts=sh.pts.map(pt=>({ox:pt.ox,oy:pt.oy,x:Math.random()*W,y:Math.random()*H,vx:0,vy:0,a:1,
+        col:COLORS[(Math.random()*COLORS.length)|0], r:.9+Math.random()*1.2}));
+    }
+  }
   build(); addEventListener('resize',build,{passive:true});
+  addEventListener('resize',buildShapes,{passive:true});
+  buildShapes();                                                     // строим сразу (с fallback-шрифтом)
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(buildShapes);  // и пересобираем чётче, когда шрифт доехал
   let pmx=-9999,pmy=-9999;
   if(HOVER) addEventListener('mousemove',e=>{pmx=e.clientX;pmy=e.clientY;},{passive:true});
   const R=170, FORCE=2.0, SPRING=.012, DAMP=.90;   // радиус влияния курсора / сила / пружина / затухание
@@ -649,6 +686,26 @@ if(HOVER && !RM){
       }else{
         ctx.fillStyle=light?'#3b5bdb':'#bcd0ff';
         ctx.beginPath(); ctx.arc(o.x,o.y,o.r,0,7); ctx.fill();
+      }
+    }
+    ctx.globalAlpha=1;
+    /* фигуры: частицы магнитятся в скобки/круги, курсор их расталкивает */
+    for(const sh of shapes){
+      const rc=sh.el.getBoundingClientRect();
+      const cx=rc.left+rc.width/2 + sh.side*(rc.width/2+sh.gap);
+      const cy=rc.top+rc.height/2;
+      const active=rc.bottom>-120 && rc.top<H+120;
+      for(const p of sh.parts){
+        p.a+=((active?1:0)-p.a)*.045;
+        if(p.a<.02) continue;
+        const tx=cx+p.ox, ty=cy+p.oy;
+        p.vx+=(tx-p.x)*.055; p.vy+=(ty-p.y)*.055;      // магнит к своей точке фигуры
+        const ddx=p.x-pmx, ddy=p.y-pmy, dd=Math.hypot(ddx,ddy);
+        if(dd<130&&dd>.01){ const f=(1-dd/130)*2.6; p.vx+=ddx/dd*f; p.vy+=ddy/dd*f; }
+        p.vx*=.86; p.vy*=.86; p.x+=p.vx; p.y+=p.vy;
+        ctx.globalAlpha=p.a*.75;
+        ctx.fillStyle=p.col;
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,7); ctx.fill();
       }
     }
     ctx.globalAlpha=1;
