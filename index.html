@@ -650,11 +650,11 @@ if(HOVER && !RM){
       for(let i=0;i<26;i++){ const b=i/26*6.283; p.push({ox:cx+Math.cos(b)*62, oy:cy+Math.sin(b)*62}); } }
     return p;
   }
-  function heartPoints(){ const p=[], n=68;                 // контур сердца (параметрика)
+  function heartPoints(sc){ const p=[], n=68;               // контур сердца (параметрика)
     for(let i=0;i<n;i++){ const t=i/n*6.283;
       const x=16*Math.pow(Math.sin(t),3);
       const y=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));
-      p.push({ox:x*4.1, oy:y*4.1});
+      p.push({ox:x*sc, oy:y*sc});
     }
     return p;
   }
@@ -669,10 +669,15 @@ if(HOVER && !RM){
       shapes.push({el:hero, side: 1, gap:170, pts:glyphPoints('}').map(p=>({ox:p.ox*sc,oy:p.oy*sc}))});
     }
     if(wh) shapes.push({el:wh, side:0, gap:0, pts:flowerPoints()});
-    const sb=document.getElementById('sendBtn');
-    if(sb){                                               // сердечки по бокам кнопки заявки
-      shapes.push({el:sb, side:-1, gap:120, pts:heartPoints(), cols:HEART_COLS});
-      shapes.push({el:sb, side: 1, gap:120, pts:heartPoints(), cols:HEART_COLS});
+    const sb=document.getElementById('sendBtn'), cc=document.querySelector('.contact');
+    if(sb && cc){                                         // сердечки СНАРУЖИ карточки, по её бокам
+      const m=(W-cc.getBoundingClientRect().width)/2;     // свободное поле сбоку от карточки
+      const sc=Math.min(4.1,(m*0.5-6)/16);                // размер сердца подгоняем под поле
+      if(sc>=1.6){
+        const gap=m*0.5;
+        shapes.push({el:cc, hovEl:sb, side:-1, gap:gap, pts:heartPoints(sc), cols:HEART_COLS});
+        shapes.push({el:cc, hovEl:sb, side: 1, gap:gap, pts:heartPoints(sc), cols:HEART_COLS});
+      }
     }
     for(const sh of shapes){
       sh.ext=sh.pts.reduce((m,p)=>Math.max(m,Math.hypot(p.ox,p.oy)),0)+50;  // радиус зоны наведения
@@ -696,11 +701,13 @@ if(HOVER && !RM){
   if(HOVER) addEventListener('mousemove',e=>{pmx=e.clientX;pmy=e.clientY;},{passive:true});
   const R=170, FORCE=2.0, SPRING=.012, DAMP=.90;   // радиус влияния курсора / сила / пружина / затухание
   let shoot=null,nextShoot=performance.now()+3500+Math.random()*4000;
+  let prevSY=window.scrollY;
   function frame(now){
     ctx.clearRect(0,0,W,H);
     ctx2.clearRect(0,0,W,H);
     const light=document.documentElement.getAttribute('data-theme')==='light';
     const t=now/1000;
+    const sd=window.scrollY-prevSY; prevSY=window.scrollY;   // сдвиг скролла за кадр
     for(const o of ps){
       o.hx+=o.d; if(o.hx>W+4){ o.hx=-4; o.x=o.hx; }          // медленный дрейф «дома»
       const dx=o.x-pmx, dy=o.y-pmy, dist=Math.hypot(dx,dy);   // отталкивание от курсора
@@ -728,11 +735,13 @@ if(HOVER && !RM){
       const cx=rc.left+rc.width/2 + sh.side*(rc.width/2+sh.gap);
       const cy=rc.top+rc.height/2;
       const active=rc.bottom>-120 && rc.top<H+120;
-      const overEl = pmx>rc.left-24 && pmx<rc.right+24 && pmy>rc.top-24 && pmy<rc.bottom+24;  // курсор на надписи/кнопке
+      const hr=(sh.hovEl||sh.el).getBoundingClientRect(); // триггер — надпись/кнопка
+      const overEl = pmx>hr.left-24 && pmx<hr.right+24 && pmy>hr.top-24 && pmy<hr.bottom+24;
       const hovering = active && (overEl || Math.hypot(pmx-cx,pmy-cy) < sh.ext+70);
       sh.hov += ((hovering?1:0)-sh.hov)*.07;             // плавная сборка/разлёт
       for(const p of sh.parts){
         if(!p.init){ p.x=cx+p.sx; p.y=cy+p.sy; p.init=true; }
+        p.y-=sd;                                          // едем вместе со страницей — без раскачки при скролле
         p.a+=((active?(.32+.68*sh.hov):0)-p.a)*.05;      // облачко тусклое, фигура яркая
         if(p.a<.02) continue;
         const wx=Math.cos(t*p.ws+p.wp)*p.wa, wy=Math.sin(t*p.ws*1.3+p.wp)*p.wa;
