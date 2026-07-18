@@ -59,6 +59,7 @@ h2{font-size:clamp(2rem,5vw,3.4rem)}
 @keyframes drift2{to{transform:translate3d(-8vw,9vh,0) scale(1.08)}}
 @keyframes drift3{to{transform:translate3d(7vw,-7vh,0) scale(1.15)}}
 .stars{position:fixed;inset:0;z-index:-3;pointer-events:none}
+.stars-top{position:fixed;inset:0;z-index:5;pointer-events:none}
 .grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 /* ---------- cursor trail ---------- */
 .cursor-canvas{position:fixed;inset:0;z-index:9998;pointer-events:none}
@@ -238,6 +239,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 34px;margin-top:40px}
 <body>
 <div class="glowbg"><div class="gb gb1"></div><div class="gb gb2"></div><div class="gb gb3"></div></div>
 <canvas class="stars" id="starsCanvas"></canvas>
+<canvas class="stars-top" id="shapesCanvas"></canvas>
 <div class="grain"></div>
 <canvas class="cursor-canvas" id="curCanvas"></canvas>
 
@@ -414,7 +416,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 34px;margin-top:40px}
           <option data-en="Other">Другое</option>
         </select>
         <textarea name="msg" data-ph-en="Tell us about your idea..." placeholder="Расскажите про идею..."></textarea>
-        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center" data-en="Send request →">Отправить заявку →</button>
+        <button type="submit" id="sendBtn" class="btn btn-primary" style="width:100%;justify-content:center" data-en="Send request →">Отправить заявку →</button>
       </form>
     </div>
   </div>
@@ -614,9 +616,10 @@ if(HOVER && !RM){
 (function(){
   const cv=document.getElementById('starsCanvas'); if(!cv) return;
   const ctx=cv.getContext('2d');
+  const cv2=document.getElementById('shapesCanvas'), ctx2=cv2.getContext('2d');
   const COLORS=['#6d5efc','#2563eb','#38bdf8','#8b5cf6','#60a5fa'];
   let W,H,ps=[];
-  function build(){ W=cv.width=innerWidth; H=cv.height=innerHeight;
+  function build(){ W=cv.width=innerWidth; H=cv.height=innerHeight; cv2.width=W; cv2.height=H;
     const n=Math.min(180,Math.round(W*H/10500));
     ps=Array.from({length:n},()=>{
       const colored=Math.random()<.38;
@@ -647,6 +650,15 @@ if(HOVER && !RM){
       for(let i=0;i<26;i++){ const b=i/26*6.283; p.push({ox:cx+Math.cos(b)*62, oy:cy+Math.sin(b)*62}); } }
     return p;
   }
+  function heartPoints(){ const p=[], n=68;                 // контур сердца (параметрика)
+    for(let i=0;i<n;i++){ const t=i/n*6.283;
+      const x=16*Math.pow(Math.sin(t),3);
+      const y=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));
+      p.push({ox:x*4.1, oy:y*4.1});
+    }
+    return p;
+  }
+  const HEART_COLS=['#fb7185','#f472b6','#a78bfa','#60a5fa'];
   function buildShapes(){
     shapes=[];
     if(!HOVER || W<1100) return;
@@ -657,16 +669,22 @@ if(HOVER && !RM){
       shapes.push({el:hero, side: 1, gap:170, pts:glyphPoints('}').map(p=>({ox:p.ox*sc,oy:p.oy*sc}))});
     }
     if(wh) shapes.push({el:wh, side:0, gap:0, pts:flowerPoints()});
+    const sb=document.getElementById('sendBtn');
+    if(sb){                                               // сердечки по бокам кнопки заявки
+      shapes.push({el:sb, side:-1, gap:120, pts:heartPoints(), cols:HEART_COLS});
+      shapes.push({el:sb, side: 1, gap:120, pts:heartPoints(), cols:HEART_COLS});
+    }
     for(const sh of shapes){
       sh.ext=sh.pts.reduce((m,p)=>Math.max(m,Math.hypot(p.ox,p.oy)),0)+50;  // радиус зоны наведения
       sh.hov=0;
+      const pal=sh.cols||COLORS;
       sh.parts=sh.pts.map(pt=>{
         const ra=Math.random()*6.283, rr=(0.25+Math.random()*0.95)*sh.ext;
         return {ox:pt.ox,oy:pt.oy,                        // точка в фигуре
           sx:Math.cos(ra)*rr, sy:Math.sin(ra)*rr,          // «дом» рассеянного облачка
           wp:Math.random()*6.283, ws:.3+Math.random()*.5, wa:10+Math.random()*22,  // блуждание
           x:0,y:0,vx:0,vy:0,a:0,init:false,
-          col:COLORS[(Math.random()*COLORS.length)|0], r:.9+Math.random()*1.2};
+          col:pal[(Math.random()*pal.length)|0], r:.9+Math.random()*1.2};
       });
     }
   }
@@ -680,6 +698,7 @@ if(HOVER && !RM){
   let shoot=null,nextShoot=performance.now()+3500+Math.random()*4000;
   function frame(now){
     ctx.clearRect(0,0,W,H);
+    ctx2.clearRect(0,0,W,H);
     const light=document.documentElement.getAttribute('data-theme')==='light';
     const t=now/1000;
     for(const o of ps){
@@ -709,7 +728,8 @@ if(HOVER && !RM){
       const cx=rc.left+rc.width/2 + sh.side*(rc.width/2+sh.gap);
       const cy=rc.top+rc.height/2;
       const active=rc.bottom>-120 && rc.top<H+120;
-      const hovering = active && Math.hypot(pmx-cx,pmy-cy) < sh.ext+70;
+      const overEl = pmx>rc.left-24 && pmx<rc.right+24 && pmy>rc.top-24 && pmy<rc.bottom+24;  // курсор на надписи/кнопке
+      const hovering = active && (overEl || Math.hypot(pmx-cx,pmy-cy) < sh.ext+70);
       sh.hov += ((hovering?1:0)-sh.hov)*.07;             // плавная сборка/разлёт
       for(const p of sh.parts){
         if(!p.init){ p.x=cx+p.sx; p.y=cy+p.sy; p.init=true; }
@@ -721,12 +741,12 @@ if(HOVER && !RM){
         const ty=cy + fy + (p.oy-fy)*sh.hov;
         p.vx+=(tx-p.x)*.06; p.vy+=(ty-p.y)*.06;
         p.vx*=.85; p.vy*=.85; p.x+=p.vx; p.y+=p.vy;
-        ctx.globalAlpha=p.a*.8;
-        ctx.fillStyle=p.col;
-        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,7); ctx.fill();
+        ctx2.globalAlpha=p.a*.8;
+        ctx2.fillStyle=p.col;
+        ctx2.beginPath(); ctx2.arc(p.x,p.y,p.r,0,7); ctx2.fill();
       }
     }
-    ctx.globalAlpha=1;
+    ctx2.globalAlpha=1;
     if(!shoot && now>nextShoot){ shoot={x:Math.random()*W*.7+W*.15,y:Math.random()*H*.3,vx:7+Math.random()*4,vy:2.5+Math.random()*2,life:1}; }
     if(shoot){ shoot.x+=shoot.vx; shoot.y+=shoot.vy; shoot.life-=.02;
       const g=ctx.createLinearGradient(shoot.x-shoot.vx*9,shoot.y-shoot.vy*9,shoot.x,shoot.y);
