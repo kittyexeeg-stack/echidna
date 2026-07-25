@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ximera Reviews — заказ отзывов</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Russo+One&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Живой фон: желейные точки в космосе, реагируют на курсор -->
+<canvas id="bg"></canvas>
+<div class="cursor-glow" id="cursor-glow"></div>
+
+<!-- ═══════════ HERO ═══════════ -->
+<header class="hero">
+  <div class="orbit-stars" aria-hidden="true">
+    <span class="ostar" style="--d:0s">✦</span>
+    <span class="ostar" style="--d:1.1s">✦</span>
+    <span class="ostar" style="--d:2.3s">✦</span>
+    <span class="ostar" style="--d:3.1s">✦</span>
+    <span class="ostar" style="--d:4s">✦</span>
+  </div>
+
+  <div class="brand reveal" data-tilt>
+    <img class="brand-logo" src="assets/logo.png" alt="Ximera"
+         onerror="this.classList.add('hide');document.getElementById('logo-text').classList.add('show')">
+    <div class="brand-text" id="logo-text">
+      <span class="logo-star">★</span>
+      <h1 class="logo">Ximera</h1>
+      <span class="logo-sparkles">✦✦</span>
+    </div>
+  </div>
+  <div class="logo-sub reveal">R E V I E W S</div>
+
+  <p class="tagline reveal">
+    Заказывай <b>отзывы</b> для своего бизнеса.<br>
+    Опиши, что нужно — исполнители напишут.
+  </p>
+
+  <div class="cta-row reveal">
+    <a href="#order" class="cta" data-magnetic>🔥 Заказать отзывы</a>
+    <a href="https://t.me/ximerajob_bot?start=order" target="_blank" rel="noopener" class="cta cta-tg" data-magnetic>✈️ Через Telegram</a>
+  </div>
+
+  <div class="stats reveal">
+    <div class="stat" data-tilt><span class="num" data-count id="st-orders">0</span><span class="lbl">заказов</span></div>
+    <div class="stat" data-tilt><span class="num" data-count id="st-reviews">0</span><span class="lbl">отзывов</span></div>
+    <div class="stat" data-tilt><span class="num" data-count id="st-workers">0</span><span class="lbl">исполнителей</span></div>
+  </div>
+
+  <div class="scroll-hint reveal">▼</div>
+</header>
+
+<!-- ═══════════ КАК ЭТО РАБОТАЕТ ═══════════ -->
+<section class="how">
+  <h2 class="section-title reveal">Как это работает</h2>
+  <div class="steps">
+    <div class="step reveal" data-tilt>
+      <div class="step-n">1</div>
+      <h3>Оставь заказ</h3>
+      <p>Укажи площадку, оценку и точно опиши, о чём должен быть отзыв.</p>
+    </div>
+    <div class="step reveal" data-tilt>
+      <div class="step-n">2</div>
+      <h3>Заказ уходит в биржу</h3>
+      <p>Задание мгновенно появляется у исполнителей в боте Ximera Job.</p>
+    </div>
+    <div class="step reveal" data-tilt>
+      <div class="step-n">3</div>
+      <h3>Получай отзывы</h3>
+      <p>Исполнители пишут тексты, проходят проверку — ты получаешь результат.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ ПЛОЩАДКИ (лента) ═══════════ -->
+<section class="platforms reveal">
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>★ Google Maps</span><span>★ Яндекс Карты</span><span>★ 2ГИС</span>
+      <span>★ Otzovik</span><span>★ Wildberries</span><span>★ Ozon</span>
+      <span>★ Google Maps</span><span>★ Яндекс Карты</span><span>★ 2ГИС</span>
+      <span>★ Otzovik</span><span>★ Wildberries</span><span>★ Ozon</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ ФОРМА ═══════════ -->
+<section class="order" id="order">
+  <h2 class="section-title reveal">Оформить заказ</h2>
+  <form id="order-form" class="card reveal" data-tilt>
+    <label>Название компании / бренда
+      <input name="company" required placeholder="Например: Кофейня «Комета»">
+    </label>
+
+    <div class="row">
+      <label>Площадка
+        <select name="platform" required>
+          <option>Google Maps</option>
+          <option>Яндекс Карты</option>
+          <option>2ГИС</option>
+          <option>Otzovik</option>
+          <option>Wildberries</option>
+          <option>Ozon</option>
+          <option>Другое</option>
+        </select>
+      </label>
+      <label>Оценка
+        <select name="rating">
+          <option value="5">★★★★★ (5)</option>
+          <option value="4">★★★★ (4)</option>
+          <option value="3">★★★ (3)</option>
+          <option value="2">★★ (2)</option>
+          <option value="1">★ (1)</option>
+        </select>
+      </label>
+    </div>
+
+    <label>Ссылка на объект / карточку <span class="opt">(необязательно)</span>
+      <input name="target" placeholder="https://...">
+    </label>
+
+    <div class="row">
+      <label>Сколько отзывов нужно
+        <input type="number" name="quantity" value="1" min="1" max="100">
+      </label>
+      <label>Бюджет за 1 отзыв, ₽ <span class="opt">(необязательно)</span>
+        <input type="number" name="price" min="0" placeholder="50">
+      </label>
+    </div>
+
+    <label>Что именно нужно написать
+      <textarea name="description" required rows="5"
+        placeholder="Опиши детально: тон отзыва, что упомянуть (сервис, цены, конкретные блюда/товары), ключевые слова, чего избегать..."></textarea>
+    </label>
+
+    <label>Контакт для связи
+      <input name="contact" required placeholder="@telegram или email">
+    </label>
+
+    <button type="submit" class="submit-btn" data-magnetic>
+      <span class="btn-label">✍️ Отправить заказ</span>
+    </button>
+    <div class="form-msg" id="form-msg"></div>
+  </form>
+</section>
+
+<!-- Слой для салюта из звёзд при отправке -->
+<div class="fx-layer" id="fx-layer" aria-hidden="true"></div>
+
+<footer>
+  <img class="footer-logo" src="assets/avatar.png" alt="Ximera"
+       onerror="this.classList.add('hide');document.getElementById('footer-text').classList.add('show')">
+  <div class="footer-text" id="footer-text">Ximera</div>
+  <p>Ximera Reviews · биржа отзывов &nbsp;|&nbsp; исполнители — в боте <b>Ximera Job</b></p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
