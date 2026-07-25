@@ -69,7 +69,6 @@ section,header,footer{position:relative;z-index:2}
   filter:drop-shadow(0 14px 34px rgba(224,16,24,.6));
   animation:floatLogo 6s ease-in-out infinite;
   transition:transform .15s ease-out;
-  mix-blend-mode:screen;   /* убирает чёрный фон логотипа, оставляет свечение */
 }
 .brand-logo.hide{display:none}
 @keyframes floatLogo{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-14px) rotate(1deg)}}
@@ -216,6 +215,8 @@ select option{background:#160b0d}
 .submit-btn:disabled{opacity:.6;cursor:wait}
 .btn-label{position:relative;z-index:1}
 
+.price-note{margin:6px 0 16px;text-align:center;font-weight:700;color:#ffd7d9;background:rgba(224,16,24,.12);border:1px solid var(--line);border-radius:12px;padding:12px}
+.price-note b{color:var(--red-glow);font-size:19px}
 .form-msg{margin-top:16px;text-align:center;font-weight:700;min-height:24px;transition:.2s}
 .form-msg.ok{color:#6cff8a}
 .form-msg.err{color:#ff7a7a}

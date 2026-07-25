@@ -120,9 +120,13 @@ function animateCount(el, target) {
   requestAnimationFrame(step);
 }
 
+// Адрес бэкенда. Пусто = тот же сайт (локальный запуск). На GitHub Pages
+// задаётся через window.XIMERA_API в index.html (адрес туннеля к твоему ПК).
+const API_BASE = (window.XIMERA_API || '').replace(/\/$/, '');
+
 async function loadStats() {
   try {
-    const s = await (await fetch('/api/stats')).json();
+    const s = await (await fetch(API_BASE + '/api/stats')).json();
     animateCount(document.getElementById('st-orders'), s.orders);
     animateCount(document.getElementById('st-reviews'), s.reviews);
     animateCount(document.getElementById('st-workers'), s.workers);
@@ -141,10 +145,13 @@ const BOT_URL = 'https://t.me/' + BOT_USERNAME + '?start=order';
 function orderToText(p) {
   return `📢 Заказ отзывов\n` +
     `Компания: ${p.company}\n` +
+    `Сфера: ${p.sphere}\n` +
     `Площадка: ${p.platform}\n` +
-    `Оценка: ${p.rating}/5\n` +
-    `Кол-во: ${p.quantity}\n` +
-    `Описание: ${p.description}\n` +
+    `Адрес: ${p.address}\n` +
+    `Город: ${p.city}\n` +
+    `Отзывов сейчас: ${p.review_count}\n` +
+    `Нужно отзывов: ${p.quantity}\n` +
+    `О чём писать: ${p.description}\n` +
     `Контакт: ${p.contact}`;
 }
 
@@ -187,15 +194,15 @@ form.addEventListener('submit', async (e) => {
 
   const payload = {
     company: fd.get('company').trim(),
+    sphere: (fd.get('sphere') || '').trim(),
     platform: fd.get('platform'),
-    target: (fd.get('target') || '').trim(),
-    rating: parseInt(fd.get('rating')) || 5,
+    address: (fd.get('address') || '').trim(),
+    city: fd.get('city').trim(),
+    review_count: parseInt(fd.get('review_count')) || 0,
     quantity: parseInt(fd.get('quantity')) || 1,
     description: fd.get('description').trim(),
     contact: fd.get('contact').trim(),
   };
-  const price = parseFloat(fd.get('price'));
-  if (!isNaN(price) && price > 0) payload.price = price;
 
   msg.className = 'form-msg';
   msg.textContent = '';
@@ -204,7 +211,7 @@ form.addEventListener('submit', async (e) => {
 
   let handled = false;
   try {
-    const res = await fetch('/api/orders', {
+    const res = await fetch(API_BASE + '/api/orders', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
@@ -223,13 +230,10 @@ form.addEventListener('submit', async (e) => {
   } catch (e) { /* бэкенд недоступен — уходим в Telegram ниже */ }
 
   if (!handled) {
-    // Режим GitHub Pages: передаём заказ боту @ximerajob_bot
-    try { await navigator.clipboard.writeText(orderToText(payload)); } catch (e) {}
-    msg.className = 'form-msg ok';
-    msg.innerHTML = 'Открываю Telegram — продолжите заказ у бота <b>@' + BOT_USERNAME +
-      '</b>. Детали заказа скопированы: вставьте их, когда бот попросит описание.';
-    celebrate();
-    window.open(BOT_URL, '_blank');
+    // Бэкенд недоступен (сайт открыт без запущенного сервера)
+    msg.className = 'form-msg err';
+    msg.innerHTML = '⚠️ Сервер приёма заказов сейчас офлайн. Заказы принимаются, ' +
+      'когда запущено приложение Ximera. Попробуйте позже.';
   }
   btn.disabled = false;
   label.textContent = '✍️ Отправить заказ';

@@ -44,7 +44,7 @@
 
   <div class="cta-row reveal">
     <a href="#order" class="cta" data-magnetic>🔥 Заказать отзывы</a>
-    <a href="https://t.me/ximerajob_bot?start=order" target="_blank" rel="noopener" class="cta cta-tg" data-magnetic>✈️ Через Telegram</a>
+    <a href="https://t.me/ximerajob_bot" target="_blank" rel="noopener" class="cta cta-tg" data-magnetic>✈️ Стать исполнителем</a>
   </div>
 
   <div class="stats reveal">
@@ -95,14 +95,14 @@
   <h2 class="section-title reveal">Оформить заказ</h2>
   <form id="order-form" class="card reveal" data-tilt>
     <label>Название компании / бренда
-      <input name="company" required placeholder="Например: Кофейня «Комета»">
+      <input name="company" required placeholder="Например: Газойл Сервис">
     </label>
 
     <div class="row">
       <label>Площадка
         <select name="platform" required>
-          <option>Google Maps</option>
           <option>Яндекс Карты</option>
+          <option>Google Maps</option>
           <option>2ГИС</option>
           <option>Otzovik</option>
           <option>Wildberries</option>
@@ -110,38 +110,38 @@
           <option>Другое</option>
         </select>
       </label>
-      <label>Оценка
-        <select name="rating">
-          <option value="5">★★★★★ (5)</option>
-          <option value="4">★★★★ (4)</option>
-          <option value="3">★★★ (3)</option>
-          <option value="2">★★ (2)</option>
-          <option value="1">★ (1)</option>
-        </select>
+      <label>Сфера
+        <input name="sphere" placeholder="Автосервисы">
       </label>
     </div>
 
-    <label>Ссылка на объект / карточку <span class="opt">(необязательно)</span>
-      <input name="target" placeholder="https://...">
+    <label>Адрес компании
+      <input name="address" placeholder="Новосибирск, 1-е Мочищенское ш., 11">
     </label>
 
     <div class="row">
-      <label>Сколько отзывов нужно
-        <input type="number" name="quantity" value="1" min="1" max="100">
+      <label>Город <span class="opt">(для подбора исполнителей)</span>
+        <input name="city" required placeholder="Новосибирск">
       </label>
-      <label>Бюджет за 1 отзыв, ₽ <span class="opt">(необязательно)</span>
-        <input type="number" name="price" min="0" placeholder="50">
+      <label>Отзывов на карточке <span class="opt">(сейчас)</span>
+        <input type="number" name="review_count" min="0" value="0" placeholder="44">
       </label>
     </div>
 
-    <label>Что именно нужно написать
-      <textarea name="description" required rows="5"
-        placeholder="Опиши детально: тон отзыва, что упомянуть (сервис, цены, конкретные блюда/товары), ключевые слова, чего избегать..."></textarea>
+    <label>Сколько отзывов нужно
+      <input type="number" name="quantity" value="1" min="1" max="100">
+    </label>
+
+    <label>О чём писать отзыв <span class="opt">(каждый пункт с новой строки)</span>
+      <textarea name="description" required rows="6"
+        placeholder="Установка газобаллонного оборудования&#10;Качественная и надёжная работа&#10;Большой выбор оборудования&#10;Аккуратно, быстро, вежливое обслуживание&#10;Помогают оформить рассрочку"></textarea>
     </label>
 
     <label>Контакт для связи
       <input name="contact" required placeholder="@telegram или email">
     </label>
+
+    <div class="price-note">💰 Стоимость: <b>160 ₽</b> за 1 отзыв · 5★ гарантированно</div>
 
     <button type="submit" class="submit-btn" data-magnetic>
       <span class="btn-label">✍️ Отправить заказ</span>
