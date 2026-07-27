@@ -769,35 +769,28 @@ if(HOVER && !RM){
   requestAnimationFrame(frame);
 })();
 
-/* ================= form → Telegram ================= */
-/* Заявки приходят в Telegram. TG_TOKEN = токен бота от @BotFather, TG_CHAT = твой chat_id */
-const TG_TOKEN = "8804335446:AAEO7Ncry21LMdLws4BkqtDEKj-jW7T-aOQ";
-const TG_CHAT  = "8690070286";
-async function submitForm(e){ e.preventDefault();
+/* ================= форма заявки =================
+   БЕЗ токенов и секретов в коде: заявка открывается готовым сообщением
+   в Telegram (нужно только нажать «Отправить»), запасной вариант — почта.
+   Так никакие ключи не лежат в открытом виде и их нельзя использовать для спама. */
+const TG_USER   = "ximeraAttack";              // твой ник в Telegram
+const MAIL_TO   = "kittyexeeg@gmail.com";      // запасной канал
+function submitForm(e){ e.preventDefault();
   const f=e.target, en=document.documentElement.lang==='en';
-  const btn=f.querySelector('button[type=submit]');
-  if(TG_TOKEN.indexOf('PASTE')===0){
-    location.href='https://t.me/ximeraAttack'; return false;   // пока бот не подключён — ведём в личку
-  }
   const d=new FormData(f);
-  const text='🆕 Заявка с сайта Echidna\n'+
-    '👤 Имя: '+(d.get('name')||'-')+'\n'+
-    '📞 Контакт: '+(d.get('contact')||'-')+'\n'+
-    '📦 Тип: '+(d.get('type')||'-')+'\n'+
-    '💬 Сообщение: '+(d.get('msg')||'-');
-  const old=btn.textContent; btn.disabled=true; btn.textContent=en?'Sending…':'Отправляем…';
-  try{
-    const r=await fetch('https://api.telegram.org/bot'+TG_TOKEN+'/sendMessage',{
-      method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({chat_id:TG_CHAT,text:text})});
-    const j=await r.json(); if(!j.ok) throw 0;
-    btn.textContent=en?'✓ Sent! We will reply soon':'✓ Отправлено! Скоро ответим';
-    f.reset();
-    setTimeout(()=>{ btn.textContent=old; btn.disabled=false; },5000);
-  }catch(err){
-    btn.textContent=old; btn.disabled=false;
-    alert(en?'Sending failed. Please write us on Telegram: @ximeraAttack':'Не удалось отправить. Напишите нам в Telegram: @ximeraAttack');
-  }
+  const val=k=>(d.get(k)||'—');
+  const text=(en?'New request from Echidna site':'Заявка с сайта Echidna')+'\n'+
+    (en?'Name: ':'Имя: ')+val('name')+'\n'+
+    (en?'Contact: ':'Контакт: ')+val('contact')+'\n'+
+    (en?'Type: ':'Тип: ')+val('type')+'\n'+
+    (en?'Message: ':'Сообщение: ')+val('msg');
+  window.open('https://t.me/'+TG_USER+'?text='+encodeURIComponent(text),'_blank','noopener');
+  const btn=f.querySelector('button[type=submit]'), old=btn.textContent;
+  btn.textContent=en?'✓ Opening Telegram…':'✓ Открываем Telegram…';
+  setTimeout(()=>{ btn.textContent=old;
+    if(confirm(en?'If Telegram did not open — send by email instead?':'Если Telegram не открылся — отправить письмом?'))
+      location.href='mailto:'+MAIL_TO+'?subject='+encodeURIComponent(en?'Request from site':'Заявка с сайта')+'&body='+encodeURIComponent(text);
+  },2500);
   return false;
 }
 /* волна, пробегающая по иконкам услуг (стоят на месте, изгибаются) */
